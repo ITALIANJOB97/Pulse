@@ -107,3 +107,6 @@
 @keyframes christmas-sparkle{0%,100%{opacity:.15;transform:scale(.65) rotate(-8deg)}50%{opacity:.85;transform:scale(1.08) rotate(8deg)}}
 @keyframes christmas-snowfall{0%{transform:translate3d(0,-40px,0) rotate(0);opacity:0}8%{opacity:var(--snow-alpha,.4)}85%{opacity:var(--snow-alpha,.4)}100%{transform:translate3d(var(--drift,30px),1140px,0) rotate(180deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.christmas-sleigh{transform:translate3d(1490px,840px,0)}.christmas-sparkle,.christmas-light{opacity:.8}.christmas-photo img{transform:none!important}}
+
+/* Admission dates use the same Swiss calendar day in every display timezone. */
+.hall-entry-date{margin:0;color:#e3efff;font-size:22px;line-height:1.3;flex-shrink:0;text-align:center}.hall-entry-date time{white-space:nowrap}.hall-feature .hall-entry-date{margin-top:16px;text-align:left;font-size:24px}

@@ -33,3 +33,6 @@
 .branch-steps li{flex:1;max-width:400px;line-height:1.5}
 .branch-note{margin:4vh auto 0;max-width:1050px;font-size:clamp(14px,1vw,18px);color:#d4e9fc}
 @media(max-width:700px){.branch-steps{display:grid;gap:16px}.branch-welcome-main{padding-top:4vh}.branch-address{padding:20px 12px}}
+
+/* Hall entry date is read-only and retains the original admission day. */
+.hall-admin-card .hall-entry-date,.hall-editor .hall-entry-date{margin:0;font-size:14px;line-height:1.5;opacity:.85}.hall-entry-date time{white-space:nowrap}

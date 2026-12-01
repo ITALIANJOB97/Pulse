@@ -1,5 +1,13 @@
 const assert=require('node:assert/strict');
-const {awardPeople,hallPool,createHallSelector}=require('../public/assets/people.js');
+const {awardPeople,hallPool,createHallSelector,hallEntryDate}=require('../public/assets/people.js');
+for(const [utc,iso,text] of [
+ ['2026-10-22T10:30:00Z','2026-10-22','22.10.2026'],
+ ['2026-01-01T23:30:00Z','2026-01-02','02.01.2026'],
+ ['2026-07-01T22:30:00Z','2026-07-02','02.07.2026'],
+ ['2026-10-25T01:30:00Z','2026-10-25','25.10.2026']
+])assert.deepEqual(hallEntryDate(Date.parse(utc)/1000),{iso,text},'Original entry day in Zurich: '+utc);
+for(const invalid of [undefined,null,'',0,-1,'1792665000',NaN,Infinity,Number.MAX_SAFE_INTEGER])
+ assert.equal(hallEntryDate(invalid),null,'No invented date for invalid or missing timestamps');
 const employees=[{id:1,name:'One'},{id:2,name:'Two'},{id:3,name:'Three'}];
 assert.deepEqual(awardPeople({employee_id:1},employees),[employees[0]]);
 assert.deepEqual(awardPeople({employee_ids:[2,1]},employees),[employees[1],employees[0]]);
@@ -24,4 +32,4 @@ for(let cycle=0;cycle<20;cycle++){
 }
 assert.equal(pick([fresh2],212).id,3);assert.equal(pick([fresh2],213).id,3);assert.equal(pick([],214),null);
 assert.equal(pick([{...fresh2,name:'Edited'}],215).name,'Edited');
-console.log('People selection passed: legacy and dual awards, seven-day boundaries, multiple newcomers, full random cycles, no consecutive repeats, removal and edits.');
+console.log('People checks passed: original Hall entry dates in Zurich, invalid dates, legacy and dual awards, seven-day boundaries, multiple newcomers, full random cycles, no consecutive repeats, removal and edits.');

@@ -24,6 +24,10 @@
   }
   function number(v,digits){return v==null?'—':new Intl.NumberFormat(data.language,{maximumFractionDigits:digits==null?1:digits}).format(v);}
   function serviceNumber(v){return v==null?'—':new Intl.NumberFormat(data.language,{maximumSignificantDigits:15}).format(v);}
+  function hallEntryDate(p){
+    const date=PulsePeople.hallEntryDate(p.added_at);
+    return '<p class="hall-entry-date">'+(date?esc(label('hall_added_on'))+' <time datetime="'+esc(date.iso)+'">'+esc(date.text)+'</time>':esc(label('hall_date_unknown')))+'</p>';
+  }
   function chunks(list,size){const result=[];for(let i=0;i<list.length;i+=size)result.push(list.slice(i,i+size));return result.length?result:[[]];}
   function buildSlides(){
     const out=[];
@@ -69,12 +73,12 @@
     }
     if(key==='hall'){
       const count=slide.items.length,columns=Math.min(3,count),rows=Math.ceil(count/columns);
-      return '<div class="hall-grid" style="--hall-columns:'+columns+';--hall-rows:'+rows+'">'+slide.items.map(function(p){return '<article class="hall-card">'+photo(p,'hall-photo')+'<h2>'+esc(p.name)+'</h2><span class="hall-card-star" aria-hidden="true">✦</span></article>';}).join('')+'</div>';
+      return '<div class="hall-grid" style="--hall-columns:'+columns+';--hall-rows:'+rows+'">'+slide.items.map(function(p){return '<article class="hall-card">'+photo(p,'hall-photo')+'<h2>'+esc(p.name)+'</h2>'+hallEntryDate(p)+'<span class="hall-card-star" aria-hidden="true">✦</span></article>';}).join('')+'</div>';
     }
     if(key==='hall_story'){
       const p=selectHall(data.content.hall||[],data.archive?data.server_time:seasonal.now());if(!p)return empty();
       const story=translated(p.story);
-      return '<figure class="hall-feature"><div class="hall-feature-person">'+photo(p,'hall-portrait')+'<figcaption><span class="hall-kicker">'+esc(label('hall_legacy'))+'</span><h2>'+esc(p.name)+'</h2></figcaption></div>'+(story?'<blockquote class="hall-quote"><p>'+esc(story)+'</p></blockquote>':'')+'<div class="hall-signature" aria-hidden="true"><span></span>✦<span></span></div></figure>';
+      return '<figure class="hall-feature"><div class="hall-feature-person">'+photo(p,'hall-portrait')+'<figcaption><span class="hall-kicker">'+esc(label('hall_legacy'))+'</span><h2>'+esc(p.name)+'</h2>'+hallEntryDate(p)+'</figcaption></div>'+(story?'<blockquote class="hall-quote"><p>'+esc(story)+'</p></blockquote>':'')+'<div class="hall-signature" aria-hidden="true"><span></span>✦<span></span></div></figure>';
     }
     if(key==='podium'){
       const all=(Array.isArray(c)?c:[]).filter(function(r){return person(r.employee_id)&&r.count>0;}).sort(function(a,b){return b.count-a.count||a.employee_id-b.employee_id;});

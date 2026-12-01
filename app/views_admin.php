@@ -218,12 +218,16 @@ function adminEmployeeDeparture(int $id): void {
     echo '<section class="panel"><h2>'.e(t('delete')).'</h2><p class="help">'.e(t('departure_delete_hint')).'</p>';
     deleteButton('employee_delete',$id,'/admin?tab=employees');echo '</section>';
 }
+function hallEntryDateHtml(array $member): string {
+    $date=hallEntryDate($member['added_at']??null);
+    return '<p class="hall-entry-date">'.($date?e(t('hall_added_on')).' <time datetime="'.e($date['iso']).'">'.e($date['text']).'</time>':e(t('hall_date_unknown'))).'</p>';
+}
 function adminHall(): void {
     $members=hallMembers();$edit=null;
     foreach($members as $member)if($member['id']==($_GET['edit']??0))$edit=$member;
     echo '<section class="welcome-banner"><span class="eyebrow">PULSE · DIETIKON</span><h2>HALL OF FAME</h2><p>'.e(t('hall_intro')).'</p><a class="button" href="/admin?tab=employees">'.e(t('employees')).' →</a></section>';
     if($edit){
-        echo '<section class="panel hall-editor"><h2>'.e(t('edit')).' · '.e($edit['name']).'</h2>';
+        echo '<section class="panel hall-editor"><h2>'.e(t('edit')).' · '.e($edit['name']).'</h2>'.hallEntryDateHtml($edit);
         formStart('hall_save','/admin?tab=hall',true);hidden('id',$edit['id']);
         field('name',t('name'),$edit['name'],'text','required maxlength="100"');
         field('photo',t('photo'),'','file','accept="image/jpeg,image/png,image/webp"');
@@ -237,7 +241,7 @@ function adminHall(): void {
         echo '<article class="panel hall-admin-card">';
         if($member['photo'])echo '<img class="hall-admin-photo" src="/media?id='.(int)$member['photo'].'" alt="'.e($member['name']).'">';
         else echo '<div class="hall-admin-photo initials">'.e(mb_substr($member['name'],0,1)).'</div>';
-        echo '<h2>'.e($member['name']).'</h2><p class="preserve">'.e($text).'</p>';
+        echo '<h2>'.e($member['name']).'</h2>'.hallEntryDateHtml($member).'<p class="preserve">'.e($text).'</p>';
         if(($member['priority_until']??0)>time())echo '<p class="hall-priority">★ '.e(t('hall_priority_until')).' '.e((new DateTimeImmutable('@'.$member['priority_until']))->setTimezone(new DateTimeZone('Europe/Zurich'))->format('d.m.Y H:i')).'</p>';
         echo '<div class="hall-admin-actions"><a class="button" href="/admin?tab=hall&amp;edit='.(int)$member['id'].'">'.e(t('edit')).'</a>';
         deleteButton('hall_delete',(int)$member['id'],'/admin?tab=hall');echo '</div></article>';

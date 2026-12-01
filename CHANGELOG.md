@@ -1,3 +1,7 @@
+## In preparazione — 2026-12-01
+
+- Hall of Fame: data originale d’ingresso visibile sulle card, nelle Storie e nell’amministrazione, in DE/EN/FR. Giorno calcolato nel fuso svizzero, senza cambiare dati storici o priorità. Non ancora distribuita nelle release pubblicate.
+
 ## 0.4.0 — anteprima Raspberry pubblicata il 2026-11-25
 
 - Installer da terminale con download GitHub verificato, configurazione automatica della TV e riavvio opzionale; candidato Raspberry separato dalla release stabile.

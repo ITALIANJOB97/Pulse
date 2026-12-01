@@ -2,6 +2,13 @@
 declare(strict_types=1);
 
 function hallMembers(): array { return array_values(content('hall','all')); }
+function hallEntryDate(mixed $timestamp): ?array {
+    if(!is_int($timestamp)||$timestamp<=0)return null;
+    try{$date=(new DateTimeImmutable('@'.$timestamp))->setTimezone(new DateTimeZone('Europe/Zurich'));}
+    catch(Exception $error){return null;}
+    if(!preg_match('/^\d{4}$/D',$date->format('Y')))return null;
+    return ['iso'=>$date->format('Y-m-d'),'text'=>$date->format('d.m.Y')];
+}
 function hallAction(string $action, ?DateTimeImmutable $now=null): void {
     $id=(int)inputNumber('id',1,PHP_INT_MAX);
     $story=$action==='hall_delete'?[]:translationsFromPost('story',500);
