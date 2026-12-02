@@ -1,6 +1,6 @@
 # Nuove filiali: Raspberry Pi e primo accesso
 
-25 novembre 2026 · PULSE 0.4.0, anteprima Raspberry pubblicata.
+2 dicembre 2026 · Installer iniziale 0.4.0 in anteprima, aggiornamento applicativo 0.4.1.
 [Installazione automatica da terminale](INSTALLAZIONE_ONLINE_RASPBERRY.md).
 
 La procedura completa è in [INSTALLAZIONE_RASPBERRY.txt](../INSTALLAZIONE_RASPBERRY.txt).
@@ -54,7 +54,8 @@ Nessun cambiamento di schema dati o migrazione tra filiali.
 Il builder genera entrambi gli ZIP. Il publisher firma entrambi i manifest e il
 rilascio GitHub resta in bozza finché tutti gli asset non sono stati caricati.
 Non usare lo ZIP automatico Source code di GitHub per installare.
-Prima della pubblicazione stabile va completato il collaudo su Raspberry reale.
+La release 0.4.1 aggiorna le applicazioni già installate. Il collaudo completo
+dell’installer e del chiosco su Raspberry reale resta necessario prima della consegna.
 
 ## Prestazioni e prove mancanti
 

@@ -14,7 +14,7 @@ In **Hall of Fame** si possono modificare nome, foto e dedica, oppure rimuovere 
 ## Data d’ingresso
 
 La data originale d’ingresso viene salvata automaticamente quando la persona passa
-dal team alla Hall of Fame. La modifica preparata il 1 dicembre 2026 la rende
+dal team alla Hall of Fame. Dalla versione 0.4.1 questa data è
 visibile sotto il nome nelle card TV, nella pagina Storie e nell’amministrazione,
 compresa la schermata di modifica. Esempio DE: **Aufgenommen am 22.10.2026**.
 Le etichette sono disponibili anche in EN e FR.
@@ -26,8 +26,8 @@ non cambia l’ingresso e non rinnova la priorità. La data è di sola lettura.
 Se un vecchio dato importato non contiene una data valida, compare una dicitura
 di data non disponibile; non viene inventata una data. Nessuna migrazione SQLite.
 
-Stato: modifica verificata nel codice e nell’anteprima locale; non inclusa negli
-asset già pubblicati di `v0.4.0-raspberry-preview.1` né nella stabile Mint 0.3.3.
+Disponibile nell’[aggiornamento 0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)
+per Mint e Raspberry. Non occorre reinserire le persone già presenti.
 
 ## Due schermate TV
 

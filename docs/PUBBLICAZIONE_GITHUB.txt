@@ -2,7 +2,7 @@ NOTA SERVIZIO INCLUSO NELLA 0.2.6: il servizio v4 usa update.json come default.
 Per mantenere GitHub specificare --channel github. Vedere docs/PROTOCOLLO_AGGIORNAMENTI.md.
 Le release già pubblicate non sono state sostituite.
 
-PULSE 0.2.6 — GITHUB PUBBLICO
+PULSE 0.4.1 — GITHUB PUBBLICO
 ============================
 Repository prevista: https://github.com/ITALIANJOB97/Pulse
 La repository deve essere pubblica. La configurazione locale da sola non
@@ -13,11 +13,11 @@ vanno mai caricati su GitHub. La repository pubblica contiene solo codice.
 MINT GIÀ CONFIGURATO SUL BLOG
 L’aggiornamento automatico della Dashboard mantiene il servizio blog v1.
 Puoi continuare senza comandi sul PC usando il relay pubblico su Aruba
-(docs/RELAY_BLOG.txt) oppure caricando PULSE-Blog-0.2.6.zip sul blog.
+(docs/RELAY_BLOG.txt) oppure caricando PULSE-Blog-0.4.1.zip sul blog.
 Il relay pubblico non richiede token GitHub.
 
 PASSAGGIO DIRETTO MINT -> GITHUB (UNA SOLA VOLTA)
-1. Scarica pulse-0.2.6.zip dalla Release e decomprimilo sul Mint.
+1. Scarica pulse-0.4.1.zip dalla Release e decomprimilo sul Mint.
    Non usare gli archivi Source code generati da GitHub.
 2. Apri un terminale nella cartella estratta ed esegui:
        sudo bash deploy/upgrade-mint.sh --channel github
@@ -43,16 +43,20 @@ PUBBLICAZIONE DAL COMPUTER DI SVILUPPO
    PHP 8.3 con le estensioni del progetto e GitHub CLI devono essere disponibili.
    Il comando usa l’accesso di Git Credential Manager o GitHub CLI, esegue i
    test applicativi, prepara gli ZIP, firma con la chiave locale, carica main
-   e crea una bozza di Release. Pubblica solo dopo che i cinque allegati sono
-   presenti con le dimensioni corrette. Non esegue force push e non sovrascrive
+   e crea una bozza di Release. Pubblica solo dopo che tutti i 14 allegati sono
+   presenti con dimensioni e SHA256 corretti. Non esegue force push e non sovrascrive
    release esistenti; un errore può lasciare una bozza da controllare.
 4. I Mint con servizio v3/v4 scaricano automaticamente. Quelli ancora sul blog
    ricevono la release tramite il relay Aruba, se configurato.
 
 ALLEGATI DELLA RELEASE vX.Y.Z
-pulse-X.Y.Z.zip, stable.json, stable.json.sig,
-blog-stable.json, blog-stable.json.sig.
+pulse-X.Y.Z.zip, pulse-raspberry-X.Y.Z.zip,
+stable.json e firma, stable-raspberry.json e firma,
+blog-stable.json e firma, update.json e firma,
+PULSE-Blog-X.Y.Z.zip e SHA256, PULSE-Guida-Blog-X.Y.Z.zip e SHA256.
 Il manifest GitHub richiede updater 3; quello blog resta compatibile con v1.
+update.json usa il protocollo v4; il manifest Raspberry richiede updater 5
+e il profilo Raspberry Pi OS Trixie arm64 con PHP 8.4.
 Per creare solo gli ZIP senza pubblicare:
     python bin/build-linux-mint-zip.py
     php -d extension=sodium bin/publish-release.php publish-blog

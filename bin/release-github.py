@@ -16,7 +16,7 @@ import sys
 ROOT=Path(__file__).resolve().parent.parent
 REPO='ITALIANJOB97/Pulse'
 GIT=['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT)]
-ASSETS=('stable.json','stable.json.sig','blog-stable.json','blog-stable.json.sig','stable-raspberry.json','stable-raspberry.json.sig')
+ASSETS=('stable.json','stable.json.sig','blog-stable.json','blog-stable.json.sig','stable-raspberry.json','stable-raspberry.json.sig','update.json','update.json.sig')
 
 
 def run(args, *, env=None, capture=False):
@@ -68,7 +68,8 @@ def main():
         run([args.php,'-d','extension=sodium',ROOT/'tests'/test])
     run([sys.executable,ROOT/'bin/build-linux-mint-zip.py'])
     directory=ROOT/'dist/GitHub'/tag
-    if not all((directory/name).is_file() for name in (*ASSETS,'pulse-'+version+'.zip','pulse-raspberry-'+version+'.zip')):
+    attachments=[ROOT/'dist'/f'PULSE-{kind}-{version}.zip{suffix}' for kind in ('Blog','Guida-Blog') for suffix in ('','.sha256')]
+    if not all(p.is_file() for p in [*[directory/name for name in (*ASSETS,'pulse-'+version+'.zip','pulse-raspberry-'+version+'.zip')],*attachments]):
         run([args.php,'-d','extension=sodium',ROOT/'bin/publish-release.php','publish-blog'])
     # Reuse prepared manifests after a clean build only when the signed ZIP is unchanged.
     archive=ROOT/f'dist/PULSE-Dietikon-Linux-Mint-{version}.zip'
@@ -89,15 +90,25 @@ def main():
             or pi_manifest['url']!=f'https://github.com/{REPO}/releases/download/{tag}/pulse-raspberry-{version}.zip'):
         raise RuntimeError('Raspberry manifest mismatch.')
     run([args.php,'-d','extension=sodium',ROOT/'deploy/verify-release.php',directory/'stable-raspberry.json',directory/'stable-raspberry.json.sig',ROOT/'deploy/release-public.key'])
+    update=json.loads((directory/'update.json').read_text(encoding='utf-8'))
+    if update['version']!=version or update['sha256']!=digest or update['size']!=archive.stat().st_size:raise RuntimeError('Blog update manifest mismatch.')
+    run([args.php,'-d','extension=sodium',ROOT/'deploy/verify-release.php',directory/'update.json',directory/'update.json.sig',ROOT/'deploy/release-public.key'])
+    for attachment in attachments:
+        if attachment.suffix=='.zip':
+            expected=attachment.with_suffix('.zip.sha256').read_text(encoding='utf-8').split()[0]
+            if hashlib.sha256(attachment.read_bytes()).hexdigest()!=expected:raise RuntimeError('Attachment checksum mismatch.')
     commit=run(GIT+['rev-parse','HEAD'],capture=True)
     run(GIT+['push','origin','HEAD:main'],env=env)
-    files=[directory/('pulse-'+version+'.zip'),directory/('pulse-raspberry-'+version+'.zip'),*[directory/name for name in ASSETS]]
+    files=[directory/('pulse-'+version+'.zip'),directory/('pulse-raspberry-'+version+'.zip'),*[directory/name for name in ASSETS],*attachments]
     run(gh+['release','create',tag,*files,'--repo',REPO,'--target',commit,'--draft','--title','PULSE '+version,'--notes-file',directory/'release-notes.md'],env=env)
-    draft=json.loads(run(gh+['release','view',tag,'--repo',REPO,'--json','isDraft,assets'],env=env,capture=True))
-    if draft.get('isDraft') is not True or {a['name'] for a in draft['assets']}!={p.name for p in files}:raise RuntimeError('Incomplete release left as draft; it will not be installed.')
-    # Verify server-side upload sizes before exposing the release to Mint.
-    sizes={a['name']:a['size'] for a in draft['assets']}
-    if any(sizes[p.name]!=p.stat().st_size for p in files):raise RuntimeError('Upload size mismatch; release left as draft.')
+    draft=json.loads(run(gh+['api','repos/'+REPO+'/releases/tags/'+tag],env=env,capture=True))
+    if draft.get('draft') is not True or {a['name'] for a in draft['assets']}!={p.name for p in files}:raise RuntimeError('Incomplete release left as draft; it will not be installed.')
+    # Verify server-side upload sizes and digests before exposing either platform feed.
+    uploaded={a['name']:a for a in draft['assets']}
+    for file in files:
+        asset=uploaded[file.name]
+        if asset['size']!=file.stat().st_size or asset.get('digest')!='sha256:'+hashlib.sha256(file.read_bytes()).hexdigest():
+            raise RuntimeError('Upload size or SHA256 mismatch; release left as draft.')
     run(gh+['release','edit',tag,'--repo',REPO,'--draft=false','--latest'],env=env)
     release=json.loads(run(gh+['release','view',tag,'--repo',REPO,'--json','isDraft,isPrerelease,url'],env=env,capture=True))
     if release['isDraft'] or release['isPrerelease']:raise RuntimeError('Release was not published as stable.')

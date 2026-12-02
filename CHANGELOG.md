@@ -1,6 +1,8 @@
-## In preparazione — 2026-12-01
+## 0.4.1 — 2026-12-02
 
-- Hall of Fame: data originale d’ingresso visibile sulle card, nelle Storie e nell’amministrazione, in DE/EN/FR. Giorno calcolato nel fuso svizzero, senza cambiare dati storici o priorità. Non ancora distribuita nelle release pubblicate.
+- Hall of Fame: data originale d’ingresso visibile sulle card, nelle Storie e nell’amministrazione, in DE/EN/FR. Giorno calcolato nel fuso svizzero, senza cambiare dati storici o priorità. Per date assenti o non valide viene mostrata una dicitura, senza inventare un giorno.
+- Aggiornamento applicativo firmato per Mint 0.3.3 e Raspberry 0.4.0, con pacchetti distinti e backup prima dell’installazione. Nessuna migrazione del database e nessuna sostituzione automatica del servizio root.
+- Incluse le funzioni di predisposizione delle nuove filiali dell’anteprima 0.4.0. Il comando opzionale per la priorità LAN/Wi-Fi resta separato e non viene attivato dall’aggiornamento. Il personaggio Luigi resta escluso.
 
 ## 0.4.0 — anteprima Raspberry pubblicata il 2026-11-25
 

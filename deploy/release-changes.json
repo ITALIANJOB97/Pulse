@@ -1,15 +1,15 @@
 {
   "features": [
-    "Raspberry Pi OS Trixie ARM64 installer, USB diagnostics and dedicated signed GitHub update assets.",
-    "Opt-in new-branch setup without a copied installation code, automatically closed after first setup."
+    "Hall of Fame entry dates on TV cards, story pages and administration, translated into EN/DE/FR.",
+    "Signed application update for existing Mint and Raspberry installations, with separate platform packages."
   ],
   "improvements": [
-    "TV welcome page with local IP addresses and automatic dashboard transition.",
-    "One-worker PHP 8.4 pool for Raspberry Pi; separate PHP 8.3 profile for Mint.",
-    "Updated Raspberry deployment guide and EN/DE/FR first-start instructions."
+    "Swiss calendar dates use Europe/Zurich even when the browser has a different timezone.",
+    "Includes the Raspberry preview’s opt-in branch setup, TV welcome page with one LAN address and deployment guides.",
+    "Optional Raspberry LAN/Wi-Fi helper is included but must be installed separately."
   ],
   "fixes": [
-    "Kiosk can start before initial configuration instead of waiting for the configured screen API.",
-    "Reject packages intended for another platform before installation."
+    "Existing Hall of Fame timestamps and seven-day priority are preserved; no database migration.",
+    "Missing or invalid entry dates show an explicit label instead of an invented date."
   ]
 }

@@ -1,7 +1,9 @@
-> Anteprima Raspberry 0.4.0: [release GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.0-raspberry-preview.1).
-> [Installazione automatica da terminale](docs/INSTALLAZIONE_ONLINE_RASPBERRY.md) · [guida Raspberry](INSTALLAZIONE_RASPBERRY.txt). Collaudo hardware ancora da completare; la stabile Mint rimane 0.3.3.
+> [Aggiornamento PULSE 0.4.1 per Mint e Raspberry](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1): date originali nella Hall of Fame, dati conservati e pacchetti firmati distinti.
+> [Installazione Raspberry da terminale](docs/INSTALLAZIONE_ONLINE_RASPBERRY.md) · [guida Raspberry](INSTALLAZIONE_RASPBERRY.txt). L’installer iniziale resta l’anteprima 0.4.0; i Raspberry già configurati ricevono l’aggiornamento 0.4.1. Collaudo hardware non eseguito dall’agente.
 
-# PULSE 0.3.3
+# PULSE 0.4.1
+
+La Hall of Fame mostra la data originale d’ingresso sotto il nome nelle card TV, nelle Storie e nell’amministrazione, in DE/EN/FR. Giorno svizzero e storico preservati, nessuna migrazione dei dati. [Guida Hall of Fame](docs/HALL_OF_FAME.md) · [Verifiche della release](docs/VERIFICHE_0.4.1.md).
 
 Natale animato: Babbo Natale saluta dalla slitta; renna e schiaccianoci saltellano, marciano o fanno capolino con percorsi casuali. Ghirlanda, neve, campanelle, Zuckerstangen e alberi con regali. Attivazione automatica dal 1 dicembre al 6 gennaio. [Decorazioni e calendario](docs/DECORAZIONI_STAGIONALI.md).
 
@@ -17,7 +19,7 @@ Novità: guida DE/EN/FR, domenica opzionale, aggiornamenti notturni firmati con 
 
 # PULSE · Dietikon
 
-Applicazione PHP 0.3.3 per TV orizzontale Full HD, con gestione da browser.
+Applicazione PHP 0.4.1 per TV orizzontale Full HD, con gestione da browser.
 Linux Mint 22.x amd64 con PHP 8.3; Raspberry Pi OS 64 bit con PHP 8.4+.
 
 ## Aggiornamenti: protocollo update.json e compatibilità
@@ -134,7 +136,7 @@ la verifica sul dispositivo reale.
 
 ## Pacchetto Linux Mint
 
-Versione 0.3.3, Mint 22.x amd64. Per rigenerare lo ZIP su una workstation:
+Versione 0.4.1, pacchetti distinti Mint 22.x amd64 e Raspberry Pi OS Trixie arm64. Per rigenerare gli ZIP su una workstation:
 
     python bin/build-linux-mint-zip.py
 

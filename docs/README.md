@@ -1,8 +1,13 @@
 # Documentazione PULSE
 
-Anteprima Raspberry **0.4.0**, pubblicata il 25 novembre 2026:
+Aggiornamento **0.4.1** del 2 dicembre 2026, per Mint e Raspberry:
+[release GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1),
+[date nella Hall of Fame](HALL_OF_FAME.md), [verifiche e limiti](VERIFICHE_0.4.1.md).
+
+Installer iniziale Raspberry **0.4.0**, anteprima del 25 novembre 2026:
 [v0.4.0-raspberry-preview.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.0-raspberry-preview.1).
-Resta da collaudare sull'hardware; il canale stabile Mint rimane **0.3.3**.
+Il collaudo hardware dell’installer resta da completare. I Raspberry già
+configurati possono aggiornare l’applicazione tramite il proprio manifest firmato.
 
 - [Nuove filiali e Raspberry Pi](FILIALI_RASPBERRY.md).
 - [Installazione Raspberry e consegna](../INSTALLAZIONE_RASPBERRY.txt).
@@ -10,7 +15,7 @@ Resta da collaudare sull'hardware; il canale stabile Mint rimane **0.3.3**.
 - [Priorità LAN e Wi-Fi automatico sui Raspberry](RASPBERRY_LAN_WIFI.md).
 - [Verifiche e limiti del collaudo](VERIFICHE_0.4.0.md).
 
-Ultima release pubblicata di riferimento: **0.3.3**.
+Release corrente: **0.4.1**. [Novità per il blog](BLOG_0.4.1.md).
 
 ## Release e file sul NAS
 

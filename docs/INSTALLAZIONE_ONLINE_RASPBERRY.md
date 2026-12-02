@@ -2,7 +2,9 @@
 
 25 novembre 2026. [Anteprima Raspberry pubblicata su GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.0-raspberry-preview.1).
 Download anonimo dell'installer e dello ZIP verificati, inclusi SHA256 ed estrazione.
-La release stabile rimane la 0.3.3 (Mint).
+Dal 2 dicembre l’[aggiornamento applicativo 0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)
+include il manifest firmato Raspberry. Il comando seguente resta fissato
+all’installer iniziale 0.4.0; dopo il setup si può aggiornare dalla pagina Updates.
 
 Per spegnere automaticamente il Wi-Fi quando è pronta la LAN e riaccenderlo quando
 si scollega il cavo: [comando opzionale LAN/Wi-Fi](RASPBERRY_LAN_WIFI.md).
@@ -78,9 +80,9 @@ la release Mint stabile. Non sostituire asset di un tag già pubblicato: usare u
 nuovo tag preview. La fonte del bootstrap proviene dallo ZIP verificato.
 
 Le prove automatiche simulano rete e servizi: il primo Raspberry resta il collaudo
-necessario per installazione apt, autologin, reboot e fluidità TV. Fino a un rilascio
-stabile che includa `stable-raspberry.json`, il servizio Raspberry non troverà un
-aggiornamento compatibile nella release Mint 0.3.3.
+necessario per installazione apt, autologin, reboot e fluidità TV.
+La release 0.4.1 include `stable-raspberry.json` e permette l’aggiornamento
+applicativo dei Raspberry già configurati, senza ripetere l’installer.
 
 Riferimenti per la configurazione del desktop:
 [documentazione Raspberry Pi](https://www.raspberrypi.com/documentation/computers/configuration.html),
