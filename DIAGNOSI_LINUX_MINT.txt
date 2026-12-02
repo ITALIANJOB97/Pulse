@@ -1,72 +1,46 @@
-PULSE — DIAGNOSI OFFLINE PER LINUX MINT
-Strumento 0.1.2. Funziona anche con PULSE 0.1.0/0.1.1 gia installato.
+PULSE — OFFLINE LINUX MINT DIAGNOSTICS
+Introduced in 0.1.2; also works with existing PULSE 0.1.0/0.1.1 installations.
 
-PER IL PC CHE MOSTRA LA PAGINA BIANCA
------------------------------------
-1. Copiare PULSE-Diagnosi-Linux-Mint-0.1.2.zip sul PC Mint tramite USB.
-2. Estrarre lo ZIP, per esempio sul Desktop.
-3. Aprire la cartella estratta, fare clic destro e scegliere
-   "Apri nel terminale".
-4. Eseguire questo unico comando:
-
+FOR A PC SHOWING A BLANK PAGE
+1. Copy the diagnostics-only ZIP (PULSE-Diagnosi-Linux-Mint-VERSION.zip) to Mint
+   by USB. The original package was PULSE-Diagnosi-Linux-Mint-0.1.2.zip.
+2. Extract it, for example on the Desktop.
+3. Open the extracted directory, right-click and choose Open in Terminal.
+4. Run:
        sudo bash deploy/diagnose-mint.sh
+5. Enter the Linux user's password; no characters are shown while typing.
+   Wait for the file-ready message (older scripts say "File pronto da copiare").
+6. Open the new diagnostica/ directory and copy PULSE-DIAGNOSI-*.txt to USB.
+7. Attach that report from a Mac or another PC with access to the support chat.
 
-5. Inserire la password dell'utente Linux. Mentre la si scrive non compaiono
-   caratteri: e normale. Attendere il messaggio "File pronto da copiare".
-6. Nella cartella estratta si trova una nuova cartella "diagnostica".
-   Aprirla e copiare sulla USB il file:
+No ChatGPT login on Mint, SSH or Internet is needed. Diagnostics do not reinstall
+PULSE, change configuration or restart services. HTTP requests only target
+http://127.0.0.1:8080 on the same PC; they do not follow redirects to other hosts
+or use the corporate proxy. Inactive services, missing files/commands and errors
+are useful evidence. Creating a report does not mean the issue is fixed.
 
-       PULSE-DIAGNOSI-DATA-ORA-....txt
+REPORT CONTENTS
+- OS version and architecture; Nginx/PHP-FPM/PULSE timer status.
+- Service configuration checks, port 8080, PHP socket and PULSE path permissions.
+- PHP version, extensions and syntax checks.
+- Setup/login/CSS HTTP status, size and page indicators.
+- Recent PULSE and web-service error-log lines.
 
-7. Dal Mac o da un altro PC con accesso alla chat, allegare quel file.
+Database contents, photos, sessions and HTML bodies are not copied. Cookies,
+setup codes, recognizable keys and URL queries are redacted. The process
+environment is not exported. The report stays local with no automatic upload.
+It is owned by the sudo caller so the file manager can copy it. Each run creates
+a new file. FAT/exFAT permissions depend on the USB mount options.
 
-Non serve collegarsi a ChatGPT sul Mint. Non serve SSH e non serve Internet.
-Lo strumento non reinstalla PULSE, non cambia configurazioni e non riavvia
-servizi. Esegue richieste solo a http://127.0.0.1:8080 sullo stesso PC.
-Non segue redirect verso altri indirizzi e non usa il proxy aziendale.
+IF THE COMMAND DOES NOT START
+Use the extracted directory, not the ZIP viewer. It must contain
+deploy/diagnose-mint.sh and deploy/support-mint.py. Python 3 is normally included
+in Mint Desktop; report a missing-Python error if shown. No reinstall is required.
 
-E normale che il rapporto contenga "inactive", "file mancante", "comando non
-disponibile" o errori: sono proprio le informazioni utili alla diagnosi.
-La creazione del rapporto non significa che il problema sia gia risolto.
-
-CONTENUTO DEL RAPPORTO
----------------------
-- Versione del sistema e architettura.
-- Stato di Nginx, PHP-FPM e timer PULSE.
-- Test di configurazione dei servizi.
-- Porta 8080, socket PHP e permessi dei percorsi PULSE.
-- Versione, estensioni e controllo sintassi PHP.
-- Risposta HTTP di setup/login/CSS: stato, dimensione e indicatori della pagina.
-- Ultime righe dei log di errore PULSE e dei servizi web.
-
-Non vengono copiati database, foto, sessioni o il corpo delle pagine HTML.
-I cookie, i codici setup, le chiavi riconoscibili e le query degli URL
-vengono oscurati nel rapporto. Non viene esportato l'ambiente del PC.
-Il file resta locale e non viene inviato automaticamente.
-
-Il rapporto viene intestato all'utente che esegue sudo, per consentire
-la copia con il file manager. Ogni esecuzione crea un file nuovo.
-Su supporti FAT/exFAT i permessi dipendono dal montaggio della chiavetta.
-
-SE IL COMANDO NON PARTE
-----------------------
-Controllare di essere nella cartella estratta, non dentro lo ZIP.
-La cartella deve contenere deploy/diagnose-mint.sh e deploy/support-mint.py.
-Python 3 e normalmente gia incluso in Linux Mint Desktop.
-Se compare "Python 3 non trovato", riportare questo messaggio.
-Non serve reinstallare la dashboard per usare la diagnosi.
-
-LOG DELL'INSTALLER COMPLETO (DALLA VERSIONE 0.1.2)
--------------------------------------------------
-Nel pacchetto completo, il normale comando:
-
+FULL INSTALLER REPORTS (SINCE 0.1.2)
+The normal first-installation command:
     sudo bash deploy/install-mint.sh
-
-crea anche diagnostica/PULSE-INSTALLAZIONE-DATA-ORA-....txt.
-Registra output ed errori, e aggiunge le verifiche finali anche se
-l'installazione si interrompe. Il codice setup rimane visibile a terminale,
-ma viene oscurato nel file di rapporto.
-L'esito di errore dell'installer viene mantenuto; il log non nasconde il fallimento.
-
-Su un PC dove PULSE e gia presente, usare la DIAGNOSI. L'installer completo
-resta riservato alla prima installazione.
+also creates diagnostica/PULSE-INSTALLAZIONE-*.txt. It records output/errors and
+adds final checks even when installation fails. The setup code remains visible
+in the terminal but is redacted in the report. The original failure exit status
+is preserved. On an existing PULSE PC use diagnostics, not the initial installer.

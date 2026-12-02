@@ -1,47 +1,67 @@
-# Countdown temporanei · PULSE 0.3.1
+# Built-in temporary countdowns · PULSE 0.3.1
 
-Dalla versione 0.3.2 è disponibile anche la [creazione di countdown personalizzati](COUNTDOWN_PERSONALIZZATI.md). Questa pagina descrive i due eventi a tema inclusi nell’app.
+Since 0.3.2, administrators can also [create custom countdowns](COUNTDOWN_PERSONALIZZATI.md).
+This page records the two themed events included in the application. They do not
+change content, awards or other pages' calendars.
 
-Due pagine TV dedicate a Grand Theft Auto VI e Avengers: Doomsday, disponibili solo prima della rispettiva uscita. Non modificano i contenuti, i premi o il calendario delle altre pagine.
+## Configured dates and original sources
 
-## Date e fonti
+| Event | Last visible day | Automatic expiry |
+|---|---|---|
+| GTA VI | 18 November 2026 | 19 November 2026, 00:00 Europe/Zurich |
+| Avengers: Doomsday | 15 December 2026 | 16 December 2026, 00:00 Europe/Zurich |
 
-| Evento | Ultimo giorno visibile | Scomparsa automatica |
-| --- | --- | --- |
-| GTA VI | 18 novembre 2026 | 19 novembre 2026, 00:00 Europe/Zurich |
-| Avengers: Doomsday | 15 dicembre 2026 | 16 dicembre 2026, 00:00 Europe/Zurich |
+Sources consulted on 13 November 2026 for this release:
 
-Fonti consultate il 13 novembre 2026:
+- [Rockstar Games · GTA VI](https://www.rockstargames.com/VI): 19 November 2026.
+- [ProCinema Swiss release schedule](https://www.procinema.ch/db_data/cfg/content/ProCinema_Startliste.pdf),
+  10 November edition, page 3: 16 December for all three Swiss language regions.
+  The source may replace this PDF.
+- [Disney · Avengers: Doomsday](https://movies.disney.com/avengers-doomsday): the
+  listed US date, 18 December, is not the date configured for Dietikon.
 
-- [Rockstar Games · GTA VI](https://www.rockstargames.com/VI): uscita il 19 novembre 2026.
-- [ProCinema · calendario delle uscite svizzere](https://www.procinema.ch/db_data/cfg/content/ProCinema_Startliste.pdf), edizione del 10 novembre 2026, pagina 3: Doomsday il 16 dicembre nelle tre regioni linguistiche svizzere. Il PDF è aggiornabile dalla fonte.
-- [Disney · Avengers: Doomsday](https://movies.disney.com/avengers-doomsday): il 18 dicembre indicato per gli Stati Uniti non è la data usata per Dietikon.
+These are the application's fixed 2026 dates, not a live release-date feed.
+The counter ends at the start of the release day, not a screening time. Official
+postponements require a PULSE update; events do not recur annually.
 
-Il conteggio punta all'inizio del giorno d'uscita, non all'orario di una proiezione. Le date sono fisse per il 2026: eventuali rinvii ufficiali richiedono un nuovo aggiornamento di PULSE. Non sono festività ricorrenti.
+## Administrator controls
 
-## Uso da parte dell'amministratore
+In **Settings → Temporary countdowns**, choose pages and save. Both start enabled
+while their dates are in the future. Hide/re-enable each independently before expiry.
+They join normal TV rotation and use its page duration. Connected TVs normally
+refresh within 30 seconds. Keep at least one ordinary page enabled for after expiry.
 
-Aprire **Impostazioni → Countdown temporanei**, selezionare le pagine da mostrare e salvare. Entrambe sono abilitate inizialmente se la data d'uscita è ancora futura. È possibile nasconderne una lasciando visibile l'altra; prima della scadenza si possono riattivare.
+At expiry, the page, TV navigation button and toggle disappear. Once both have
+expired, their Settings section disappears. This also works on an already-open
+page; no restart/manual removal is needed. Suspended tabs check when visible again.
 
-Le pagine si aggiungono alla rotazione TV e usano la durata configurata. Una modifica raggiunge lo schermo al successivo controllo, normalmente entro 30 secondi se è collegato. Deve restare attiva almeno una pagina ordinaria per garantire contenuti anche dopo la scadenza.
+## Artwork and behavior
 
-Alla scadenza spariscono pagina, pulsante di navigazione TV e relativo interruttore. Quando entrambi sono terminati, scompare l'intera sezione dalle Impostazioni. Avviene anche con la pagina già aperta; nessun intervento manuale o riavvio è necessario. Le schede sospese verificano la scadenza quando tornano visibili.
+- GTA VI: 23 images, pink/purple palette and four counter groups.
+- Doomsday: six images, dark green palette and metallic title.
+- All 29 images came from the project owner's ZIP. [Asset inventory](COUNTDOWN_ASSETS.json)
+  records original files, dimensions and SHA-256. No license beyond the rights
+  holders' terms is presumed.
+- JPEG copies up to 1920 × 1080 preserve aspect ratio and remove metadata.
+  The NAS original is untouched. Full-screen backgrounds can crop, especially ultrawide images.
+- Random full cycles before reuse, avoiding immediate repeats where possible.
+  No image/video service requests during playback; one active background, no video.
+- EN/DE/FR date/unit labels. Reduced motion or disabled effects remove entrance
+  animation without stopping the counter.
+- Seasonal decorations hide on countdown pages. Space pauses rotation, not time.
+- Initial time comes from the server; local expiry continues offline. The system
+  clock must be correct. Historical archives never show countdowns.
 
-## Grafica e funzionamento
+## Updating and data
 
-- GTA VI: 23 immagini, toni rosa/viola e contatore a quattro gruppi.
-- Doomsday: 6 immagini, verde scuro e titolo con effetto metallico.
-- Tutte le 29 immagini provengono dallo ZIP fornito dal proprietario del progetto. Il registro [COUNTDOWN_ASSETS.json](COUNTDOWN_ASSETS.json) associa originali, dimensioni e SHA-256 alle copie distribuite. Non si presume una licenza diversa da quella dei rispettivi titolari dei diritti.
-- Copie JPEG fino a 1920 × 1080, proporzioni mantenute, metadati rimossi. Lo ZIP originale sul NAS non viene modificato. Le immagini riempiono lo schermo: i bordi possono essere tagliati, soprattutto nelle varianti ultrawide.
-- Selezione casuale a ogni visita, con ciclo completo prima del riuso e nessuna ripetizione immediata quando possibile. Nessuna richiesta a siti di immagini o video durante la visualizzazione.
-- Un solo sfondo attivo; nessun video. EN/DE/FR per date e unità. Effetti disattivati e movimento ridotto eliminano l'animazione d'ingresso, mantenendo il conteggio aggiornato.
-- Le decorazioni stagionali vengono nascoste durante queste due pagine e tornano sulle altre. La barra spaziatrice sospende la rotazione, non il passare del tempo.
-- Il riferimento iniziale viene dal server; il client continua a calcolare la scadenza anche se la rete si interrompe. L'orologio del sistema deve essere corretto. Gli archivi storici non mostrano countdown, neppure quelli salvati prima della scadenza.
+0.3.1 preserves SQLite schema and updater service. Preferences use existing
+settings; accounts, employees, uploads, content and backups are not deleted.
+Expiry removes UI, not bundled assets.
 
-## Aggiornamento e dati
+With v4 use **Updates → Check for updates → Download and install now**, or wait
+for the night window. A verified backup precedes installation. Do not repeat
+first-time setup. [Mint commands and recovery](../AGGIORNAMENTO_LINUX_MINT.txt).
 
-La 0.3.1 mantiene lo schema SQLite e il servizio di aggiornamento esistenti. Le preferenze usano le impostazioni già previste dall'app. Non elimina account, Mitarbeiter, immagini caricate, contenuti o backup. La scomparsa dei countdown riguarda l'interfaccia; i file inclusi nell'app rimangono nel pacchetto.
-
-Usare **Updates → Controlla aggiornamenti → Scarica e installa ora** se il servizio v4 è già attivo, oppure l'installazione notturna. Il servizio crea e verifica il backup prima di applicare l'aggiornamento. Non ripetere la prima installazione. Comandi e recupero: [AGGIORNAMENTO_LINUX_MINT.txt](../AGGIORNAMENTO_LINUX_MINT.txt).
-
-La release GitHub è [v0.3.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1). Per Aruba, usare `PULSE-Blog-0.3.1.zip` e le istruzioni [PUBBLICAZIONE_BLOG.txt](../PUBBLICAZIONE_BLOG.txt): caricare il contenuto della cartella `Pulse`, lasciando compresso il pacchetto interno `pulse-0.3.1.zip`.
+[GitHub v0.3.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1).
+For Aruba, extract `PULSE-Blog-0.3.1.zip` and upload the contents of `Pulse`, keeping
+the inner `pulse-0.3.1.zip` compressed. [Upload guide](../PUBBLICAZIONE_BLOG.txt).

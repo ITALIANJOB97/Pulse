@@ -1,48 +1,45 @@
-# Protocollo aggiornamenti PULSE — 0.2.9, 2 novembre 2026
+# PULSE update protocol — 0.2.9, 2 November 2026
 
-Il servizio v4 è incluso nella release applicativa 0.2.5. Il normale aggiornamento
-automatico dell’applicazione non sostituisce il servizio root: per attivare v4
-è necessario eseguire una volta deploy/upgrade-mint.sh sul Mint. Il pacchetto
-blog contiene stable.json per i servizi precedenti e update.json per v4.
-Gli ZIP 0.2.4 già pubblicati restano immutati. Il kit di recupero 0.2.4-R2
-è distinto e non include le novità applicative 0.2.5.
+Service v4 was included in application release 0.2.5. An ordinary automatic app
+update does not replace the root service: activate v4 once with
+`deploy/upgrade-mint.sh` on Mint. Blog packages contain `stable.json` for older
+services and `update.json` for v4. Published 0.2.4 ZIPs are unchanged; the separate
+0.2.4-R2 recovery kit does not contain 0.2.5 application features.
 
-## Struttura e architettura
+## Architecture
 
-L'applicazione usa PHP 8.3, SQLite, HTML/CSS/JavaScript senza compilazione frontend.
-L'entry point HTTP è `public/index.php`; `app/bootstrap.php` carica configurazione,
-database e servizi. La configurazione applicativa è in `config/defaults.php` con
-un eventuale `config/local.php`. I dati del negozio restano in `/var/lib/pulse`.
+PHP 8.3, SQLite and plain HTML/CSS/JavaScript, without a frontend build. HTTP
+entry: `public/index.php`; `app/bootstrap.php` loads configuration/database/services.
+Settings: `config/defaults.php` and optional `config/local.php`. Store data stays
+in `/var/lib/pulse`.
 
-È stato esteso l'updater Python esistente, senza introdurre un secondo installatore.
-`deploy/updater.py` continua a gestire il lock globale, staging, backup verificato,
-transazione, cambio del link `/opt/pulse/current`, verifica HTTP e rollback. In
-produzione questi componenti risiedono in `/usr/local/lib/pulse`, protetti da root.
-`deploy/update_protocol.py` separa parsing, validazione e trasporto HTTPS testabili.
-`app/update_protocol.php` gestisce il controllo informativo PHP quando il servizio
-Mint non è presente e valida i comandi dell'amministratore. Non installa file PHP.
+The existing Python updater was extended, not replaced by another installer.
+`deploy/updater.py` retains the global lock, staging, verified backup, transaction,
+`/opt/pulse/current` switch, HTTP health check and rollback. Privileged production
+code is root-protected in `/usr/local/lib/pulse`. `deploy/update_protocol.py`
+separates testable parsing, validation and HTTPS. `app/update_protocol.php`
+performs informational checks when the Mint service is absent and validates
+administrator commands; it does not install PHP code.
 
-`/api/updates` è protetto dall'accesso amministratore. Le richieste di controllo e
-installazione passano da autenticazione e CSRF. La TV non espone gli avvisi di
-aggiornamento. Il browser legge lo stato del servizio, senza ricevere credenziali.
+`/api/updates` requires administrator authentication. Check/install commands also
+require CSRF protection. TV does not show update notices; the browser reads
+service status without receiving credentials.
 
-## Configurazione unica
+## Single source configuration
 
-`deploy/update-source.json` contiene nome, identificativo, cartella e manifest:
+`deploy/update-source.json` defines:
 
-- Nome: PULSE · Dietikon
-- Identificativo esatto: `Pulse` (maiuscole significative)
-- Cartella: `https://www.luigipranzo.com/myfile/Pulse/`
-- Manifest: `https://www.luigipranzo.com/myfile/Pulse/update.json`
-- Firma separata: `update.json.sig`
+- Name: PULSE · Dietikon; exact case-sensitive program ID: `Pulse`.
+- Base: `https://www.luigipranzo.com/myfile/Pulse/`.
+- Manifest: `https://www.luigipranzo.com/myfile/Pulse/update.json`.
+- Detached signature: `update.json.sig`.
 
-È usato il dominio con www presente nello screenshot e nel canale già installato.
-Non si seguono redirect, neppure verso il dominio senza www. Nome programma e URL
-sono letti dalla stessa configurazione da PHP, Python e dal publisher del blog.
+Use the existing www host. Blog redirects, including to the non-www host, are
+not followed. PHP, Python and publishing tools read the same program/URL configuration.
 
-## Manifest
+## Manifest contract
 
-Esempio riferito al pacchetto 0.2.4 già esistente, solo per illustrare il formato:
+Historical 0.2.4 example, illustrating the format only:
 
 ```json
 {
@@ -58,105 +55,95 @@ Esempio riferito al pacchetto 0.2.4 già esistente, solo per illustrare il forma
 }
 ```
 
-I cinque campi obbligatori sono schemaVersion, program, version, downloadUrl e
-sha256. publishedAt, mandatory, minimumSupportedVersion, size e releaseNotes
-sono facoltativi e vengono validati se presenti. Sono tollerate proprietà future.
-Le versioni PULSE sono triple stabili X.Y.Z confrontate numericamente: 1.10.0 >
-1.9.0. Prerelease, metadata SemVer, zeri iniziali e versioni malformate sono
-rifiutati. Stessa versione o versione inferiore non viene installata.
+Required: schemaVersion, program, version, downloadUrl, sha256. Optional fields
+publishedAt, mandatory, minimumSupportedVersion, size and releaseNotes are
+validated when present; unknown future properties are tolerated. Versions are
+stable numeric triples X.Y.Z: 1.10.0 > 1.9.0. Reject prereleases, SemVer metadata,
+leading zeroes and malformed versions. Equal/lower versions are not installed.
 
-Le note sono liste di testo semplice; HTML/script sono mostrati come testo.
-L'estensione opzionale `pulse` può specificare minUpdater (default 4), phpMin
-(default 8.3.0), dbSchema (default 1), platform (linuxmint22-amd64). Un requisito
-incompatibile blocca l'installazione e richiede un intervento manuale.
+Notes are plain-text lists; HTML/scripts render as text. Optional `pulse` fields:
+minUpdater (default 4), phpMin (8.3.0), dbSchema (1), platform (linuxmint22-amd64).
+Incompatible requirements block installation and require manual intervention.
 
-La firma Ed25519 già adottata da PULSE rimane obbligatoria: il solo hash nel JSON
-non autentica una release. `update.json.sig` contiene la firma Base64 dei byte
-esatti di update.json. La chiave privata resta esclusivamente sulla workstation.
+Ed25519 remains mandatory: a JSON checksum alone does not authenticate a release.
+`update.json.sig` is the Base64 signature of the exact JSON bytes. The private
+key stays on the workstation.
 
-## Controlli, consenso e installazione
+## Checks, consent and installation
 
-Il timer avvia il servizio dopo circa 2 minuti dall'avvio del PC e controlla i
-comandi locali ogni 15 secondi. Le richieste di rete automatiche sono distanziate
-di almeno 6 ore, anche dopo un errore. Il controllo manuale può anticiparle.
-Il browser controlla lo stato ogni 2 secondi nella pagina aggiornamenti. Senza
-servizio Mint, il primo controllo PHP parte dopo il caricamento della pagina e
-il timer notifiche usa lo stesso limite di 6 ore. Nessuna rete blocca l'HTML iniziale.
+The timer starts about two minutes after boot and checks local commands every
+15 seconds. Automatic network checks are at least six hours apart, even after
+errors; manual checks can run earlier. Updates polls status every two seconds.
+Without the Mint service, PHP checks after initial page rendering and notification
+checks use the same six-hour limit. Network I/O does not block initial HTML.
 
-La pagina mostra versione installata/remota, data, categorie di note, dimensione,
-obbligatorietà, percentuale, byte scaricati, velocità e numero di file (1 pacchetto).
-Se la dimensione manca ed il server non la comunica, la barra resta indeterminata.
+The page shows installed/remote versions, date, categorized notes, size, mandatory
+status, percentage, downloaded bytes, speed and file count (one package). Without
+a declared/server size, progress stays indeterminate.
 
-- Controlla aggiornamenti: richiesta manuale al servizio esistente.
-- Scarica e installa ora: conferma esplicita della versione mostrata, verificata anche lato server; richieste obsolete o durante download/installazione sono rifiutate. Installa
-  appena il servizio la prende in carico, anche di giorno e con rinvio precedente.
-- Ricordamelo più tardi: rinvia 24 ore e revoca l'eventuale installazione immediata.
-- Salta questa versione: disponibile solo se mandatory=false, validato anche lato server.
-- Annulla download: ferma il trasferimento e cancella il file parziale. Non interrompe
-  una transazione di installazione già iniziata. Con rete bloccata può richiedere
-  fino al timeout di lettura di 20 secondi. Non riparte da solo sulla stessa versione.
+- **Check for updates:** request a manual check from the existing service.
+- **Download and install now:** explicitly confirm the displayed version, also
+  validated server-side. Reject stale/busy requests. Install when picked up,
+  including daytime or after a previous postponement.
+- **Remind me later:** postpone 24 hours and revoke a pending immediate request.
+- **Skip this version:** allowed only when mandatory=false, enforced server-side.
+- **Cancel download:** stop transfer and remove the partial file, not an installation
+  transaction already running. A blocked read may take up to 20 seconds to cancel.
+  The same version does not restart automatically after cancellation.
 
-mandatory=true impedisce di saltare la versione; non forza l'installazione quando
-l'amministratore ha disattivato gli aggiornamenti automatici. La politica notturna
-precedentemente autorizzata rimane attiva secondo l'impostazione esistente. Prima
-di ogni installazione resta obbligatorio il backup protetto con verifica; un errore
-nella migrazione o nello stato HTTP provoca il ripristino di codice e dati.
+mandatory=true prevents skipping; it does not override disabled automatic
+installation. Existing authorized night policy remains. Every installation
+requires a protected verified backup. Migration/HTTP health failures restore code/data.
 
-## Trasporto e sicurezza
+## Transport and validation
 
-Solo HTTPS con verifica TLS standard, nessun redirect sul canale blog, timeout di
-20 secondi per lettura e 5 minuti per download, manifest massimo 1 MiB, pacchetto
-massimo 100 MiB. ETag/If-None-Match permettono un HTTP 304 solo con cache firmata
-valida. HTTP 403, 404, 500, timeout, rete assente e firma errata producono messaggi
-comprensibili senza interrompere la Dashboard. Non ci sono fallback esterni.
+HTTPS with normal TLS verification; no blog redirects. Read timeout 20 seconds;
+download timeout five minutes; manifest limit 1 MiB; package limit 100 MiB.
+ETag/If-None-Match accepts 304 only with a valid signed cache. HTTP 403/404/500,
+timeout, offline and bad signatures produce usable error messages without
+interrupting the dashboard. No external fallback source.
 
-downloadUrl deve contenere un singolo nome .zip nella cartella ufficiale. Sono
-rifiutati altri host, porte esplicite, userinfo, query, frammenti, percent-encoding,
-segmenti .. e sottocartelle. Il download va in /var/lib/pulse-updater/downloads;
-non sovrascrive il codice attivo. Il servizio verifica presenza, dimensione quando
-indicata, SHA-256, CRC ZIP, elenco esatto CONTENTS.sha256 e versione del pacchetto.
-Un file alterato viene rimosso e non installato. Il lock esistente impedisce due
-operazioni simultanee. I .partial interrotti vengono rimossi al successivo avvio.
+downloadUrl must be one .zip filename in the official directory. Reject other
+hosts, explicit ports, userinfo, queries, fragments, percent encoding, `..` and
+subdirectories. Downloads go to `/var/lib/pulse-updater/downloads`, never over
+active code. Verify existence, declared size, SHA-256, ZIP CRC, exact CONTENTS.sha256
+inventory and package version. Remove altered files. The global lock prevents
+concurrent operations; interrupted .partial files are removed on next startup.
 
-I log del servizio (`journalctl -u pulse-updates`) riportano controllo, versione,
-download, hash, annullamento e installazione. I log PHP riportano codici di errore
-senza URL di credenziali, contenuto integrale del manifest o dati del negozio.
+`journalctl -u pulse-updates` records checks, versions, downloads, hashes,
+cancellation and installation. PHP logs error codes without credential URLs,
+full manifests or store data.
 
-## Pubblicazione e passaggio sul Mint
+## Publishing and the one-time Mint upgrade
 
-Non caricare il pacchetto di verifica dei sorgenti come aggiornamento di produzione.
-Per una nuova release scegliere esplicitamente una versione superiore a quella
-installata e preparare le note reali. Aggiornare VERSION solo dopo questa scelta,
-quindi creare il normale ZIP con `python bin/build-linux-mint-zip.py`.
-Per il pacchetto blog completo eseguire `php bin/publish-release.php publish-blog`: usa la chiave locale e produce stable.json e update.json firmati con hash e dimensione reali. Le categorie delle note sono in deploy/release-changes.json. La procedura seguente resta disponibile per firmare un manifest preparato manualmente.
+Review ZIPs are not production updates. Choose a higher VERSION and real release
+notes, then run `python bin/build-linux-mint-zip.py`. `php bin/publish-release.php
+publish-blog` signs stable.json/update.json with real size/hash using the local
+key. Structured notes are in `deploy/release-changes.json`.
+For a manually prepared manifest:
 
 ```sh
-php -d extension=sodium bin/sign-update.php /percorso/update.json /percorso/pulse-VERSIONE.zip
+php -d extension=sodium bin/sign-update.php /path/update.json /path/pulse-VERSION.zip
 ```
 
-Il comando verifica il JSON, il pacchetto e la versione, quindi crea soltanto
-update.json.sig. Non modifica update.json, non sceglie versioni o note e non
-sovrascrive una firma esistente. Caricare ZIP, firma e infine update.json nella
-cartella ufficiale, escludendo manifest e firma dalla cache del sito.
+This validates JSON/package/version and creates only update.json.sig. It does
+not alter the JSON, choose version/notes or overwrite an existing signature.
+Upload ZIP, signature and finally update.json; exclude manifest/signature from cache.
 
-Su un pacchetto rilasciato con questi sorgenti il passaggio iniziale si fa con:
+Initial local upgrade:
 
 ```sh
 sudo bash deploy/upgrade-mint.sh --channel blog
 ```
 
-`blog` è il default del servizio v4 e usa update.json. Per mantenere esplicitamente
-il canale GitHub già esistente: `--channel github`. Questa scelta è una configurazione
-esplicita, non un fallback. I vecchi servizi v1 continuano a usare stable.json; i
-v2/v3 usano GitHub come prima. Caricare update.json da solo non modifica un servizio
-root già installato. I nuovi comandi vengono abilitati solo con servizio v4.
+`blog` is v4's default and uses update.json. Explicit `--channel github` retains
+GitHub; this is configuration, not fallback. Legacy v1 keeps stable.json;
+v2/v3 keeps GitHub. Uploading update.json does not reconfigure a root service.
+New controls require v4. The GitHub-to-blog relay continues serving stable.json
+for older clients and does not invent/rewrite update.json. Retain that feed while
+v1 installations remain.
 
-Il relay GitHub → blog continua a distribuire stable.json per i client precedenti;
-non inventa né riscrive update.json. Conservare quel canale finché esistono Mint v1.
-
-## Verifica ripetibile senza toccare il negozio
-
-Su workstation con PHP e relative estensioni:
+## Reproducible workstation checks
 
 ```sh
 php -d extension=sodium tests/update-protocol.php
@@ -170,22 +157,18 @@ php tests/restore.php
 python bin/build-linux-mint-zip.py --review
 ```
 
-In un ambiente Linux isolato, come root (solo percorsi temporanei dei test):
+In isolated Linux, as root, using test temporary paths only:
 
 ```sh
 python3 tests/updater.py
 python3 tests/update-protocol.py
 python3 tests/support-mint.py
-python3 tests/repair-mint-024.py /percorso/PULSE-Dietikon-Linux-Mint-0.2.4.zip
+python3 tests/repair-mint-024.py /path/PULSE-Dietikon-Linux-Mint-0.2.4.zip
 ```
 
-La suite protocollo crea release sintetiche esclusivamente nei test per simulare
-versione maggiore/uguale/inferiore, JSON errato, firma errata, dominio esterno,
-HTTP non sicuro, errori di rete, ETag, obbligatorietà, annullamento e checksum errato.
-La suite transazionale usa SQLite e file reali; PHP/systemd sono isolati dai servizi
-reali. La prova della riparazione include un vero server HTTP locale sulla porta 8080.
-Non lanciare queste prove sul PC di produzione.
-
-Per provare visivamente una release usare una copia di laboratorio e il relativo
-servizio v4, con manifest e chiave di test configurati solo in quella copia.
-Non cambiare URL o chiavi del Mint del negozio per effettuare simulazioni.
+Synthetic releases exercise higher/equal/lower versions, malformed JSON, invalid
+signature, external domains, insecure HTTP, network failures, ETags, mandatory
+updates, cancellation and checksums. Transaction tests use real SQLite/media
+with simulated PHP/systemd. Repair testing uses a real local HTTP server on 8080.
+Never run these on production. Visual simulation requires a separate laboratory
+copy and test key/manifest; do not change store URLs or trusted keys for tests.

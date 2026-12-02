@@ -1,62 +1,64 @@
-NOTA SORGENTI IN SVILUPPO: il servizio v4 usa update.json come default.
-Per mantenere GitHub specificare --channel github. Vedere docs/PROTOCOLLO_AGGIORNAMENTI.md.
-Le release già pubblicate non sono state sostituite.
+PULSE — PUBLIC GITHUB RELEASES
+=============================
+Repository: https://github.com/ITALIANJOB97/Pulse
+The repository must be publicly accessible without login. Local configuration
+does not change visibility. Never publish store databases, photos, backups,
+local settings or the private signing key.
 
-PULSE 0.2.4 — GITHUB PUBBLICO
-============================
-Repository prevista: https://github.com/ITALIANJOB97/Pulse
-La repository deve essere pubblica. La configurazione locale da sola non
-cambia la sua visibilità: verificare che sia accessibile anche senza login.
-Database, foto, backup, impostazioni locali e chiave privata di firma non
-vanno mai caricati su GitHub. La repository pubblica contiene solo codice.
+Service v4 (introduced in 0.2.5) defaults to update.json. Specify --channel github
+to retain GitHub; see docs/PROTOCOLLO_AGGIORNAMENTI.md. Published assets are immutable.
 
-MINT GIÀ CONFIGURATO SUL BLOG
-L’aggiornamento automatico della Dashboard mantiene il servizio blog v1.
-Puoi continuare senza comandi sul PC usando il relay pubblico su Aruba
-(docs/RELAY_BLOG.txt) oppure caricando PULSE-Blog-0.2.4.zip sul blog.
-Il relay pubblico non richiede token GitHub.
+MINT ALREADY USING THE BLOG
+Automatic application updates preserve the installed blog v1 service. Continue
+without store-PC commands using the public Aruba relay (docs/RELAY_BLOG.txt),
+or upload PULSE-Blog-0.4.1.zip to the blog. No GitHub token is needed by the relay.
 
-PASSAGGIO DIRETTO MINT -> GITHUB (UNA SOLA VOLTA)
-1. Scarica pulse-0.2.4.zip dalla Release e decomprimilo sul Mint.
-   Non usare gli archivi Source code generati da GitHub.
-2. Apri un terminale nella cartella estratta ed esegui:
+ONE-TIME SWITCH FROM MINT TO DIRECT GITHUB UPDATES
+1. Download pulse-0.4.1.zip from the release and extract it on Mint.
+   Do not use GitHub's automatically generated Source code archives.
+2. In the extracted directory run:
        sudo bash deploy/upgrade-mint.sh --channel github
-3. Attendi il messaggio di riuscita. Il comando crea e verifica il backup,
-   aggiorna il servizio a v4 e conserva dati, utenti, foto e impostazioni.
-4. Non ripetere setup o install-mint.sh. Non serve configure-github-mint.py,
-   né un token sul Mint: la nuova configurazione pubblica ignora eventuali
-   vecchie credenziali rimaste dalla modalità privata.
+3. Wait for success. A verified backup precedes the update; data, users,
+   photos and settings are preserved and the update service is upgraded.
+4. Do not repeat setup/install-mint.sh. Neither configure-github-mint.py nor
+   a token is needed on Mint. The public configuration ignores old private-mode
+   credentials that may still be present.
 
-DOPO IL PASSAGGIO
-- Controllo delle GitHub Releases stabili ogni 6 ore (servizio v4; il v3 esistente usa 30 minuti).
-- Verifica Ed25519, dimensione e SHA-256 prima dell’installazione.
-- Avviso con le novità e installazione notturna dopo backup verificato.
-- Finestra iniziale 03:00–04:00 Europe/Zurich, modificabile nelle impostazioni.
-- Se GitHub è indisponibile o una release è incompleta, la TV continua a funzionare.
-- Un semplice commit non è un aggiornamento: occorre una Release firmata completa.
+SUBSEQUENT UPDATES
+- Check stable GitHub releases every six hours (legacy v3: every 30 minutes).
+- Verify Ed25519 signatures, size and SHA-256 before installation.
+- Show administrator release notes and install at night after a verified backup.
+- Initial window: 03:00–04:00 Europe/Zurich, configurable in Settings.
+- TV continues if GitHub is unavailable or a release is incomplete.
+- A commit alone is not an update: a complete signed release is required.
 
-PUBBLICAZIONE DAL COMPUTER DI SVILUPPO
-1. Modificare il codice, incrementare VERSION e aggiornare le note EN/DE/FR.
-2. Eseguire i test necessari e salvare le modifiche in un commit su main.
-3. Eseguire:
-       python bin/release-github.py --php PERCORSO_PHP --gh PERCORSO_GH
-   PHP 8.3 con le estensioni del progetto e GitHub CLI devono essere disponibili.
-   Il comando usa l’accesso di Git Credential Manager o GitHub CLI, esegue i
-   test applicativi, prepara gli ZIP, firma con la chiave locale, carica main
-   e crea una bozza di Release. Pubblica solo dopo che i cinque allegati sono
-   presenti con le dimensioni corrette. Non esegue force push e non sovrascrive
-   release esistenti; un errore può lasciare una bozza da controllare.
-4. I Mint con servizio v3/v4 scaricano automaticamente. Quelli ancora sul blog
-   ricevono la release tramite il relay Aruba, se configurato.
+PUBLISH FROM THE DEVELOPMENT WORKSTATION
+1. Change code, increment VERSION and update application notes in EN/DE/FR.
+   Repository documentation and the public GitHub release body use English.
+2. Run appropriate checks and commit reviewed changes on main.
+3. With PHP 8.3/extensions and GitHub CLI available, run:
+       python bin/release-github.py --php PATH_TO_PHP --gh PATH_TO_GH
+   It uses Git Credential Manager or GitHub CLI, runs tests, builds ZIPs,
+   signs locally, pushes main and creates a draft. Publication requires all
+   14 assets with matching sizes and SHA256. It never force-pushes or replaces
+   an existing release. On failure, inspect the draft before retrying.
+4. GitHub-configured Mint/Raspberry devices receive their own signed feed.
+   Blog-configured Mint devices receive it through the configured Aruba relay.
 
-ALLEGATI DELLA RELEASE vX.Y.Z
-pulse-X.Y.Z.zip, stable.json, stable.json.sig,
-blog-stable.json, blog-stable.json.sig.
-Il manifest GitHub richiede updater 3; quello blog resta compatibile con v1.
-Per creare solo gli ZIP senza pubblicare:
+RELEASE ASSETS vX.Y.Z
+pulse-X.Y.Z.zip; pulse-raspberry-X.Y.Z.zip;
+stable.json and signature; stable-raspberry.json and signature;
+blog-stable.json and signature; update.json and signature;
+PULSE-Blog-X.Y.Z.zip and SHA256; PULSE-Guida-Blog-X.Y.Z.zip and SHA256.
+GitHub Mint requires updater >=3; legacy blog manifest supports v1;
+update.json uses v4; Raspberry requires updater >=5, Pi OS Trixie arm64 and PHP 8.4.
+
+BUILD WITHOUT PUBLISHING
     python bin/build-linux-mint-zip.py
     php -d extension=sodium bin/publish-release.php publish-blog
 
-La chiave .release-private/signing.key rimane sul computer di sviluppo,
-protetta e salvata offline. Non inserirla in Git o in un GitHub Secret.
-Le modifiche future al servizio root richiederanno ancora un upgrade esplicito.
+Keep .release-private/signing.key protected on the development workstation and
+back it up offline. PULSE_SIGNING_KEY can point to the existing private key file.
+Never put it in Git or a GitHub Secret, and never generate a replacement key
+for already deployed installations without a rotation plan. Root-service
+changes still require an explicit local upgrade.

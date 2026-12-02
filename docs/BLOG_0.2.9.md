@@ -1,9 +1,14 @@
-# PULSE 0.2.9: pacchetto corretto e aggiornamento immediato
+# PULSE 0.2.9: corrected package and immediate updates
 
-La 0.2.9 risolve il rifiuto del pacchetto 0.2.8 da parte dei servizi già installati. Il controllo di creazione dello ZIP ora usa anche il validatore di estrazione dell’updater.
+0.2.9 fixes rejection of the 0.2.8 package by installed services. ZIP creation now
+runs the updater's extraction validator. Service/Ticket decimal fixes, EN/DE/FR
+guides and decorations remain, without a database migration.
 
-Restano incluse la correzione dei decimali Service/Ticket, le guide EN/DE/FR e le decorazioni. Nessuna migrazione del database.
+If **Download and install now** is absent, activate service v4 once on Mint.
+From the extracted 0.2.9 release for a GitHub device:
+`sudo python3 deploy/updater.py bootstrap --source "$PWD" --channel github`.
+Then reload Updates, check and confirm installation.
+[Full instructions](ABILITARE_AGGIORNAMENTO_IMMEDIATO.md).
 
-Se manca **Scarica e installa ora**, va attivato una volta il servizio v4 sul PC Mint. Dalla release 0.2.9 estratta, per un Mint collegato a GitHub: `sudo python3 deploy/updater.py bootstrap --source "$PWD" --channel github`. Poi ricaricare Updates, controllare gli aggiornamenti e confermare l’installazione. [Istruzioni complete](ABILITARE_AGGIORNAMENTO_IMMEDIATO.md).
-
-[Release GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.9) · [Guida](https://www.luigipranzo.com/myfile/Pulse/guide/index.html)
+[GitHub release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.9) ·
+[Guide](https://www.luigipranzo.com/myfile/Pulse/guide/index.html)

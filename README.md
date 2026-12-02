@@ -1,164 +1,193 @@
-> [Aggiornamento PULSE 0.4.1 per Mint e Raspberry](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1): date originali nella Hall of Fame, dati conservati e pacchetti firmati distinti.
-> [Installazione Raspberry da terminale](docs/INSTALLAZIONE_ONLINE_RASPBERRY.md) · [guida Raspberry](INSTALLAZIONE_RASPBERRY.txt). L’installer iniziale resta l’anteprima 0.4.0; i Raspberry già configurati ricevono l’aggiornamento 0.4.1. Collaudo hardware non eseguito dall’agente.
+# PULSE
 
-# PULSE 0.4.1
+A PHP dashboard for landscape Full HD store displays, managed from a browser.
+Built for Linux Mint 22.x amd64 with PHP 8.3 and Raspberry Pi OS Desktop 64-bit
+Trixie arm64 with PHP 8.4. The application and user guide support English,
+German and French. Repository documentation and GitHub release notes use English.
 
-La Hall of Fame mostra la data originale d’ingresso sotto il nome nelle card TV, nelle Storie e nell’amministrazione, in DE/EN/FR. Giorno svizzero e storico preservati, nessuna migrazione dei dati. [Guida Hall of Fame](docs/HALL_OF_FAME.md) · [Verifiche della release](docs/VERIFICHE_0.4.1.md).
+**[Latest release: PULSE 0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)**
+shows each Hall of Fame member's original entry date on TV cards, story pages and
+in administration. Swiss calendar dates and historical data are preserved without
+a database migration. [Hall of Fame guide](docs/HALL_OF_FAME.md) ·
+[Release verification](docs/VERIFICHE_0.4.1.md) · [Documentation](docs/README.md)
 
-Natale animato: Babbo Natale saluta dalla slitta; renna e schiaccianoci saltellano, marciano o fanno capolino con percorsi casuali. Ghirlanda, neve, campanelle, Zuckerstangen e alberi con regali. Attivazione automatica dal 1 dicembre al 6 gennaio. [Decorazioni e calendario](docs/DECORAZIONI_STAGIONALI.md).
+## Installation and updates
 
-Countdown personalizzati: crea e modifica fino a 20 eventi con immagine, titolo, didascalia, data e ora. Visibilità indipendente sulla TV, scadenza automatica e gestione degli scaduti nell’amministrazione. [Guida ai countdown personalizzati](docs/COUNTDOWN_PERSONALIZZATI.md).
+- **New Mint installation:** [Quick start](LEGGIMI_LINUX_MINT.txt) and
+  [complete installation guide](INSTALLAZIONE_LINUX_MINT.txt).
+- **Existing Mint installation:** [Update instructions](AGGIORNAMENTO_LINUX_MINT.txt).
+  Use `sudo bash deploy/upgrade-mint.sh` from the extracted package; do not run
+  the first-installation script again.
+- **Raspberry:** [Terminal installer](docs/INSTALLAZIONE_ONLINE_RASPBERRY.md) and
+  [deployment guide](INSTALLAZIONE_RASPBERRY.txt). The initial installer remains
+  the separate 0.4.0 preview; configured Raspberry devices can update to 0.4.1.
+  Hardware installation and performance have not been verified by the agent.
+- **Publishing:** [GitHub releases](docs/PUBBLICAZIONE_GITHUB.txt),
+  [blog packages](PUBBLICAZIONE_BLOG.txt) and [GitHub-to-blog relay](docs/RELAY_BLOG.txt).
 
-Due countdown temporanei per GTA VI (19 novembre 2026) e Avengers: Doomsday (16 dicembre 2026 in Svizzera), con 29 sfondi locali, temi dedicati e controlli indipendenti. Pagine e interruttori spariscono alla scadenza. [Guida ai countdown](docs/COUNTDOWN_TEMPORANEI.md).
+Installers configure Nginx/PHP-FPM, data outside the application directory and
+systemd timers. Setup normally requires the generated installation code. New
+branch devices can explicitly opt into one-time setup without a code; this closes
+after the first administrator is created. No default accounts or sample data.
+Historical documentation filenames are retained for installer and link compatibility.
 
-Hall of Fame con card e storie, priorità di sette giorni ai nuovi membri, due Mitarbeiter del mese e decorazioni di Carnevale, Natale e Pasqua. Halloween termina il 5 novembre compreso. [Guida alle nuove funzioni](docs/HALL_OF_FAME.md) · [Calendario e decorazioni](docs/DECORAZIONI_STAGIONALI.md).
+## Features
 
-Linux Mint 22.x: per aggiornare un'installazione esistente leggere AGGIORNAMENTO_LINUX_MINT.txt ed eseguire `sudo bash deploy/upgrade-mint.sh` dalla cartella estratta. Non usare l'installer di prima installazione. Distribuzione pubblica tramite GitHub Releases: docs/PUBBLICAZIONE_GITHUB.txt. Aggiornamento remoto per Mint già configurato sul blog: PUBBLICAZIONE_BLOG.txt. Relay GitHub → blog senza comandi sul Mint: docs/RELAY_BLOG.txt.
+- Three-step initial setup, administrator login and administrator management.
+- Hashed passwords, CSRF protection, login throttling, sessions and password changes.
+- Employee profiles, activation, roles, normalized photos and upload previews.
+- TV pages for Employee of the Month, service podium, store team, monthly roles,
+  transfers, team targets, six daily tasks, gallery, weekly motto, Hall of Fame,
+  Hall stories and store tasks. Manual content entry, rotation and list pagination.
+- Up to two Employees of the Month with full photos and a shared message.
+- Hall of Fame cards and stories, original entry dates and seven-day priority for
+  new members. [Guide](docs/HALL_OF_FAME.md).
+- NPS and quality targets/trends; configurable waiting-time thresholds. Monthly
+  Service/Ticket team target and current result are both entered manually and
+  remain independent of the podium.
+- Optional Sunday in Transfer Tracker, Digitec blue/white TV styling, full employee
+  photos, the complete active team on one page and readable gallery captions.
+- Weekly DE/EN/FR motto with an optional author; empty weeks are skipped.
+- Up to 20 [custom countdowns](docs/COUNTDOWN_PERSONALIZZATI.md) with image, title,
+  caption, date/time, individual visibility and automatic expiry.
+- Temporary [GTA VI and Doomsday countdowns](docs/COUNTDOWN_TEMPORANEI.md), configured
+  for 19 November and 16 December 2026 respectively, with 29 local backgrounds.
+  Pages and visibility controls disappear at expiry.
+- Celebratory animations and seasonal Halloween, Christmas, Easter and Carnival
+  decorations. Halloween ends on 5 November inclusive. Christmas runs from
+  1 December through 6 January, with a waving Santa, reindeer, nutcrackers, candy
+  canes, trees, lights and snow. [Calendar and effects](docs/DECORAZIONI_STAGIONALI.md).
+- Effects respect pause, hidden tabs, reduced motion and disabling; they also
+  expire locally while offline. Countdown and archive pages have no decorations.
+- Daily/weekly snapshots and backups including images, protected downloads,
+  manual backups and CLI restore.
+- Signed update manifests and administrator-only availability/installation notices.
 
-Novità: guida DE/EN/FR, domenica opzionale, aggiornamenti notturni firmati con backup e recupero, foto intere, team su una pagina, blu Digitec/bianco, didascalie complete e nuovo target mensile Service/Ticket di squadra con obiettivo e risultato corrente inseriti manualmente, indipendenti dal podio.
+## Update protocol and compatibility
 
-# PULSE · Dietikon
+Service v4 extends the transactional updater and defaults to
+`https://www.luigipranzo.com/myfile/Pulse/update.json`. It uses detached Ed25519
+signatures, six-hour checks, structured notes, progress, cancellation and confirmed
+immediate installation. Configuration: `deploy/update-source.json`. Selecting
+`--channel github` preserves the GitHub channel; there is no automatic fallback.
+Raspberry uses its dedicated signed GitHub manifest and platform profile.
 
-Applicazione PHP 0.4.1 per TV orizzontale Full HD, con gestione da browser.
-Linux Mint 22.x amd64 con PHP 8.3; Raspberry Pi OS 64 bit con PHP 8.4+.
+[Protocol, architecture, commands and verification](docs/PROTOCOLLO_AGGIORNAMENTI.md).
+Changing the privileged root service requires a one-time local upgrade. An ordinary
+automatic package preserves the installed service and channel. Release 0.2.5
+introduced the new service and both signed protocols: `stable.json` for older blog
+services and `update.json` for v4. The configured night window runs after a verified
+backup, with rollback and recovery on failure.
 
-## Aggiornamenti: protocollo update.json e compatibilità
+Mint installations still using the blog can receive GitHub releases through the
+public Aruba relay after its one-time hosting configuration. No token is required.
+See [relay instructions](docs/RELAY_BLOG.txt).
 
-Il servizio v4 estende l’updater transazionale esistente e usa `https://www.luigipranzo.com/myfile/Pulse/update.json`, con firma Ed25519 separata, controlli ogni 6 ore, note strutturate, progresso, annullamento e installazione immediata confermata. Configurazione unica: `deploy/update-source.json`. Gli avvisi sono riservati agli amministratori. La scelta esplicita `--channel github` mantiene il canale GitHub già esistente; nessun fallback automatico.
+After a verified commit on `main`, run:
 
-Architettura, contratto, comandi, limiti e prove: [docs/PROTOCOLLO_AGGIORNAMENTI.md](docs/PROTOCOLLO_AGGIORNAMENTI.md). Il servizio root richiede un passaggio manuale iniziale sul Mint; un normale ZIP automatico non lo sostituisce. La release 0.2.6 include il nuovo servizio e i manifest firmati per entrambi i protocolli. Il pacchetto blog contiene stable.json per i servizi precedenti e update.json per v4. La normale installazione automatica conserva il servizio e il canale già configurati.
+```sh
+python bin/release-github.py --php PATH_TO_PHP --gh PATH_TO_GH
+```
 
-I Mint ancora collegati al blog possono ricevere le nuove versioni tramite il relay pubblico su Aruba, senza interventi sul PC. Il relay richiede una configurazione iniziale sul hosting; non occorre un token. Istruzioni in docs/RELAY_BLOG.txt.
+The publisher tests, packages, signs, pushes and publishes a complete release.
+The signing key stays local. A source commit alone does not trigger an update.
+Employee photos, databases, backups, local credentials and private signing keys
+are excluded from Git and release packages.
 
-Dopo un commit verificato su main, `python bin/release-github.py --php PERCORSO_PHP --gh PERCORSO_GH` esegue i test applicativi, crea e firma i pacchetti, carica il codice e pubblica una Release completa. La chiave di firma resta locale. I commit da soli non attivano l’installazione sui PC.
+## Data and behavior
 
-Foto, database, backup, credenziali locali e chiave privata di firma sono esclusi da Git e dai pacchetti.
+SQLite must reside on the device's local disk in `/var/lib/pulse`. An SMB share may
+hold source code, but must not host the installation's database.
 
-## Installazione
+Monthly content uses `YYYY-MM`; transfers and mottos use ISO weeks; daily tasks
+use the local date in `Europe/Zurich`. Archives capture content when the job runs;
+they do not automatically aggregate earlier daily snapshots.
 
-Su Linux Mint seguire **LEGGIMI_LINUX_MINT.txt** e **INSTALLAZIONE_LINUX_MINT.txt**: deploy/install-mint.sh installa componenti e server; pulse-enable-kiosk abilita la TV al login desktop. Su Raspberry seguire **INSTALLAZIONE_RASPBERRY.txt**. Lo script deploy/install-raspberry.sh
-prepara Nginx/PHP-FPM, i dati esterni al codice e i timer systemd.
-La configurazione /setup richiede il codice generato sul Raspberry.
-Nessun account predefinito, nessun dato dimostrativo.
+An empty KPI is missing, not zero. The podium shows at most three active employees
+with a positive result. Ties share a rank; a stable ID breaks the three-person
+cutoff when more profiles tie. Photos remain available to archives after removal.
 
-## Funzioni presenti
+Free text has DE/EN/FR fields. Missing translations fall back to the first available
+text; there is no automatic translation. Local TV access does not need administrator
+credentials. Other devices need an administrator session or a revocable private TV link.
 
-- Configurazione iniziale in tre passaggi e accesso amministratore.
-- Password hash, CSRF, limite tentativi, sessioni e cambio password.
-- Interfaccia EN/DE/FR e creazione/rimozione amministratori.
-- CRUD Mitarbeiter, attivazione/disattivazione, ruoli e foto normalizzate.
-- Dodici moduli TV: premio mensile, podio, team, ruoli mensili, transfer,
-  target, sei Daily Tasks, immagini, motto settimanale, Hall of Fame, storie e Store Tasks.
-- Inserimento manuale dei contenuti, rotazione, paginazione delle liste.
-- NPS e Quality con target e trend; Waiting Time con soglie configurabili.
-- Animazioni celebrative e decorazioni automatiche Halloween, Natale, Pasqua e Carnevale.
-- Motto settimanale DE/EN/FR, autore facoltativo, pagina saltata nelle settimane vuote.
-- Decorazioni disattivabili, movimento ridotto e scadenza locale anche senza rete.
-- Snapshot e backup giornalieri/settimanali con immagini, download protetto,
-  backup manuale e ripristino CLI.
-- Manifest HTTPS ufficiale; avvisi di disponibilità e installazione riservati agli amministratori.
-- Mint: aggiornamenti notturni firmati, backup protetto e recupero. Primo bootstrap tramite upgrade-mint.sh.
+## Local development
 
-## Dati e comportamento
+Required PHP extensions: `pdo_sqlite`, `sqlite3`, `gd`, `fileinfo`, `zip`, `curl`,
+`mbstring`, `intl`. `exif` is optional; `sodium` is required for signed updates.
+No frontend build step.
 
-SQLite deve risiedere sul disco locale del PC Mint o del Raspberry, in /var/lib/pulse.
-La condivisione SMB contiene il codice, non il database dell'installazione.
-
-Periodi: YYYY-MM per i contenuti mensili, settimana ISO per i Transfer e il motto,
-data locale Europe/Zurich per i Daily Tasks.
-Lo storico fotografa i contenuti al momento dell'esecuzione; non calcola
-automaticamente aggregazioni da precedenti snapshot giornalieri.
-
-Un KPI vuoto viene mostrato come mancante, non come zero.
-Il podio mostra al massimo tre dipendenti attivi con conteggio positivo.
-A parità di conteggio si indica la stessa posizione; l'ID stabile risolve
-il limite di tre persone se il pari merito comprende più profili.
-Le foto restano disponibili per lo storico dopo la rimozione del profilo.
-
-I testi liberi hanno campi DE/EN/FR. Se una traduzione è vuota, viene usato
-il primo testo disponibile. Non c'è traduzione automatica.
-
-La TV locale non richiede credenziali amministratore. Sugli altri dispositivi
-servono una sessione amministratore o il link TV privato, revocabile.
-
-## Sviluppo locale
-
-Estensioni: pdo_sqlite, sqlite3, gd, fileinfo, zip, curl, mbstring, intl.
-exif facoltativa; sodium necessaria per il servizio aggiornamenti Mint e Raspberry. Nessun build frontend.
-
-~~~sh
+```sh
 php bin/console.php setup-token
 php -S 127.0.0.1:8080 -t public public/router.php
-~~~
+```
 
-Il server integrato è solo per sviluppo. In produzione usare Nginx/PHP-FPM.
-PULSE_STORAGE permette di scegliere una cartella dati locale separata.
+The built-in server is for development only; use Nginx/PHP-FPM in production.
+`PULSE_STORAGE` selects a separate local data directory.
 
-## Test
+## Tests
 
-~~~sh
+```sh
 php tests/core.php
 php tests/targets-decimals.php
 php tests/restore.php
 php tests/seasonal-motto.php
 node tests/seasonal.cjs
 php -d extension=sodium tests/update-protocol.php
-# Ambiente Linux isolato, come root:
+# Isolated Linux environment, as root:
 python3 tests/updater.py
 python3 tests/update-protocol.py
-~~~
+```
 
-Il test usa sempre una nuova cartella temporanea.
-Verifica setup, login, limiti, autorizzazione TV, periodi, backup con immagini,
-conservazione dello storico e notifiche di versione.
+Tests create temporary data and cover setup, login, limits, TV authorization,
+periods, image backups, history preservation and version notifications.
 
-tests/browser.cjs richiede Playwright su una workstation:
-- PULSE_TEST_STORAGE: cartella temporanea pulse-qa-* usata dal server PHP.
-- PULSE_PHP: eseguibile PHP.
-- PULSE_PLAYWRIGHT: modulo Playwright, facoltativo se installato normalmente.
-- PULSE_BROWSER: eseguibile Chromium/Chrome, facoltativo.
-- PULSE_TEST_URL: default http://127.0.0.1:8099.
-- PULSE_SCREENSHOTS: directory delle immagini di verifica, facoltativa.
+`tests/browser.cjs` requires Playwright on a workstation:
 
-Generare il token e avviare il server con PULSE_STORAGE impostato sulla
-stessa cartella temporanea. Eseguire: node tests/browser.cjs.
+- `PULSE_TEST_STORAGE`: the server's temporary `pulse-qa-*` data directory.
+- `PULSE_PHP`: PHP executable.
+- `PULSE_PLAYWRIGHT`: optional Playwright module path.
+- `PULSE_BROWSER`: optional Chromium/Chrome executable.
+- `PULSE_TEST_URL`: defaults to `http://127.0.0.1:8099`.
+- `PULSE_SCREENSHOTS`: optional screenshot directory.
 
-## Da configurare
+Generate the token and start PHP with `PULSE_STORAGE` pointing to the same temporary
+directory, then run `node tests/browser.cjs`.
 
-Credenziali, Mitarbeiter, fotografie e contenuti reali; pubblicazione del
-canale aggiornamenti sul blog; accesso automatico al Desktop, risoluzione e blanking.
-La copia automatica dei backup su NAS/disco esterno non è configurata.
+## Packaging and offline support
 
-Import Excel/CSV e collegamenti ai sistemi Galaxus non sono inclusi.
-Servizi Linux, riavvio automatico e fluidità sul Pi 3 o sul PC Mint richiedono ancora
-la verifica sul dispositivo reale.
+Build separate Mint 22.x amd64 and Pi OS Trixie arm64 ZIPs:
 
+```sh
+python bin/build-linux-mint-zip.py
+```
 
-## Pacchetto Linux Mint
+Outputs in `dist/` include SHA-256 checksums and a file inventory. Database,
+employee photos, accounts, sessions and `config/local.php` are excluded. The
+workstation needs Python; installation and diagnostics use the Python 3 included
+in Mint Desktop. Kiosk supervision can be tested with a simulated browser:
 
-Versione 0.4.1, pacchetti distinti Mint 22.x amd64 e Raspberry Pi OS Trixie arm64. Per rigenerare gli ZIP su una workstation:
+```sh
+bash tests/kiosk-mint.sh
+```
 
-    python bin/build-linux-mint-zip.py
+The diagnostics-only ZIP works on existing installations without reinstalling.
+See [offline diagnostics](DIAGNOSI_LINUX_MINT.txt). Installers and diagnostics
+produce USB-transferable local reports; they omit database contents, photos,
+sessions and HTML bodies, and redact recognizable credentials. Nothing is sent
+automatically. The builder also creates `PULSE-Diagnosi-Linux-Mint-VERSION.zip`.
+Linux support tests: `python3 tests/support-mint.py`.
 
-Il risultato e in dist/, con checksum SHA-256 e lista dei file. Nessun database,
-foto, account, sessione o config/local.php viene incluso. La creazione ZIP richiede Python sulla workstation; installer e diagnosi usano Python 3 gia incluso in Mint Desktop.
+## Deployment work and verification limits
 
-Test del supervisore kiosk su Linux con browser simulato:
+Configure real administrators, employees, photos and content, any blog update
+channel, desktop autologin, resolution and blanking. Copying backups automatically
+to a NAS or external drive is not configured. Excel/CSV import and integration
+with Galaxus systems are not included. Linux services, reboot behavior and TV
+performance must be checked on the actual device.
 
-    bash tests/kiosk-mint.sh
-
-Per una verifica completa sul dispositivo provare anche autologin, schermo e riavvio.
-
-## Supporto offline Mint
-
-Il pacchetto di sola diagnosi funziona con le installazioni precedenti, senza reinstallare.
-Seguire DIAGNOSI_LINUX_MINT.txt. Installer e diagnosi generano file locali da passare via USB.
-I rapporti escludono i contenuti di database, foto, sessioni e pagine HTML;
-le credenziali riconoscibili nei log vengono oscurate. Nessun invio automatico.
-
-Il builder produce sia lo ZIP completo sia PULSE-Diagnosi-Linux-Mint-VERSION.zip.
-Test Linux: python3 tests/support-mint.py.
-
-## Riparazione urgente della release 0.2.4
-
-Il kit `PULSE-Riparazione-0.2.4.zip`, allegato separato alla release GitHub v0.2.4, corregge il simbolo NoRedirect mancante. Estrarlo sul Mint ed eseguire `sudo bash deploy/upgrade-mint.sh`: usa il pacchetto originale verificato, aggiorna immediatamente con backup e mantiene il servizio GitHub. Non contiene il nuovo protocollo update.json.
+Historical 0.2.4 repair: the separate `PULSE-Riparazione-0.2.4.zip` release asset
+fixes the missing `NoRedirect` symbol. On Mint, extract it and run
+`sudo bash deploy/upgrade-mint.sh`. It uses the verified original package,
+updates immediately with backup and preserves GitHub. It does not contain the
+new `update.json` protocol.

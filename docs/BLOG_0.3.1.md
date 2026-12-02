@@ -1,9 +1,16 @@
-# PULSE 0.3.1: il team aspetta GTA VI e Doomsday
+# PULSE 0.3.1: counting down to GTA VI and Doomsday
 
-Due countdown portano sulla TV l'attesa per GTA VI e Avengers: Doomsday. Gli sfondi cambiano a ogni passaggio: rosa e viola per GTA VI, verde scuro per Doomsday, con giorni, ore, minuti e secondi ben leggibili.
+Two TV countdowns use changing backgrounds: pink/purple for GTA VI and dark green
+for Avengers: Doomsday, with readable days, hours, minutes and seconds.
 
-Le date impostate sono il 19 novembre 2026 per GTA VI e il 16 dicembre 2026 per Doomsday, seguendo l'uscita cinematografica svizzera. A mezzanotte del giorno d'uscita, nel fuso di Zurigo, ogni pagina scompare insieme al suo interruttore. Nel frattempo l'admin può scegliere quali mostrare da Impostazioni → Countdown temporanei.
+Configured dates are 19 November 2026 and 16 December 2026 respectively, using
+the Swiss cinema date for Doomsday. At midnight Europe/Zurich, each page and toggle
+disappear. Before expiry, administrators choose visibility in Settings → Temporary
+countdowns. These are fixed application dates, not a live release-date feed.
 
-Le 29 immagini sono incluse nell'aggiornamento e funzionano anche senza connessione. Le guide EN/DE/FR sono aggiornate. Account, fotografie, contenuti e storico restano conservati; non serve una nuova configurazione iniziale.
+All 29 backgrounds are bundled and work offline. EN/DE/FR guides are updated;
+accounts, photos, content and history are preserved without repeated setup.
 
-[Release e download](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1) · [Guida online](https://www.luigipranzo.com/myfile/Pulse/guide/index.html) · [Date e dettagli tecnici](COUNTDOWN_TEMPORANEI.md)
+[Release/downloads](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1) ·
+[Online guide](https://www.luigipranzo.com/myfile/Pulse/guide/index.html) ·
+[Dates and technical details](COUNTDOWN_TEMPORANEI.md)

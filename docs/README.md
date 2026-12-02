@@ -1,64 +1,58 @@
-# Documentazione PULSE
+# PULSE documentation
 
-Aggiornamento **0.4.1** del 2 dicembre 2026, per Mint e Raspberry:
-[release GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1),
-[date nella Hall of Fame](HALL_OF_FAME.md), [verifiche e limiti](VERIFICHE_0.4.1.md).
+**[Current application update: 0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)**,
+2 December 2026, for Mint and Raspberry. [Hall of Fame entry dates](HALL_OF_FAME.md) ·
+[Verification/limits](VERIFICHE_0.4.1.md) · [Release announcement](BLOG_0.4.1.md).
 
-Installer iniziale Raspberry **0.4.0**, anteprima del 25 novembre 2026:
-[v0.4.0-raspberry-preview.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.0-raspberry-preview.1).
-Il collaudo hardware dell’installer resta da completare. I Raspberry già
-configurati possono aggiornare l’applicazione tramite il proprio manifest firmato.
+Documentation and public release descriptions use English. The dashboard and
+user guide retain EN/DE/FR. Existing filenames are kept for compatible installer
+paths and links.
 
-- [Nuove filiali e Raspberry Pi](FILIALI_RASPBERRY.md).
-- [Installazione Raspberry e consegna](../INSTALLAZIONE_RASPBERRY.txt).
-- [Installazione Raspberry automatica da terminale](INSTALLAZIONE_ONLINE_RASPBERRY.md).
-- [Priorità LAN e Wi-Fi automatico sui Raspberry](RASPBERRY_LAN_WIFI.md).
-- [Verifiche e limiti del collaudo](VERIFICHE_0.4.0.md).
+## Installation and operations
 
-Release corrente: **0.4.1**. [Novità per il blog](BLOG_0.4.1.md).
+- [Mint quick start](../LEGGIMI_LINUX_MINT.txt) and [complete setup](../INSTALLAZIONE_LINUX_MINT.txt).
+- [Update existing Mint without losing data](../AGGIORNAMENTO_LINUX_MINT.txt).
+- [New branches and Raspberry](FILIALI_RASPBERRY.md).
+- [Raspberry installation/handover](../INSTALLAZIONE_RASPBERRY.txt).
+- [Automatic Raspberry terminal installer](INSTALLAZIONE_ONLINE_RASPBERRY.md).
+- [Optional Raspberry LAN/Wi-Fi priority](RASPBERRY_LAN_WIFI.md).
+- [Offline USB diagnostics](../DIAGNOSI_LINUX_MINT.txt).
+- [Enable immediate installation](ABILITARE_AGGIORNAMENTO_IMMEDIATO.md).
 
-## Release e file sul NAS
+The initial Raspberry installer is the [0.4.0 preview](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.0-raspberry-preview.1)
+from 25 November. Physical hardware testing remains incomplete. Configured devices
+can use their dedicated signed update feed. [Preview verification](VERIFICHE_0.4.0.md).
 
-- [PULSE 0.3.3 su GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.3).
-- [Decorazioni natalizie animate](DECORAZIONI_STAGIONALI.md).
-- [Novità per il blog](BLOG_0.3.3.md).
-- [Verifiche 0.3.3](VERIFICHE_0.3.3.md).
+## User features
 
-- [PULSE 0.3.2 su GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.2).
-- [Creare countdown personalizzati](COUNTDOWN_PERSONALIZZATI.md).
-- [Novità per il blog](BLOG_0.3.2.md).
-- [Verifiche 0.3.2](VERIFICHE_0.3.2.md).
+- [EN/DE/FR user guide](../public/guide/index.html).
+- [Hall of Fame and shared monthly awards](HALL_OF_FAME.md).
+- [Custom countdowns](COUNTDOWN_PERSONALIZZATI.md).
+- [Built-in countdown dates](COUNTDOWN_TEMPORANEI.md).
+- [Seasonal decorations and Swiss calendar](DECORAZIONI_STAGIONALI.md).
+- [Halloween behavior](HALLOWEEN.md).
 
-- [PULSE 0.3.1 su GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1).
-- [Countdown temporanei e date svizzere](COUNTDOWN_TEMPORANEI.md).
-- [Novità per il blog](BLOG_0.3.1.md).
-- [Verifiche 0.3.1](VERIFICHE_0.3.1.md).
+## Publishing and recovery
 
-- [PULSE 0.3.0 su GitHub](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.0).
-- [Hall of Fame e due Mitarbeiter del mese](HALL_OF_FAME.md).
-- [Decorazioni e calendario svizzero](DECORAZIONI_STAGIONALI.md).
-- [Novità e testo per il blog](BLOG_0.3.0.md).
-- [Verifiche 0.3.0](VERIFICHE_0.3.0.md).
+- [GitHub publishing](PUBBLICAZIONE_GITHUB.txt).
+- [Blog upload](../PUBBLICAZIONE_BLOG.txt).
+- [GitHub-to-blog relay](RELAY_BLOG.txt).
+- [Update protocol, signatures, backups and recovery](PROTOCOLLO_AGGIORNAMENTI.md).
+- [Historical R2 recovery instructions](RECUPERO_MINT_R2.txt) and [verification](VERIFICA_RECUPERO_R2.md).
+- [Original update-protocol verification](VERIFICA_PROTOCOLLO_AGGIORNAMENTI.md).
+- [Original 0.2.0 proposal](PROPOSTA_PULSE_0.2.0.md).
 
-- [Release corretta v0.2.9](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.9).
-- [Abilitare Scarica e installa ora sul Mint](ABILITARE_AGGIORNAMENTO_IMMEDIATO.md).
-- [Verifiche del pacchetto 0.2.9](VERIFICHE_0.2.9.md).
+## Release history
 
-- [Release GitHub v0.2.8 e download](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.8).
+| Version | GitHub | Announcement | Verification |
+|---|---|---|---|
+| 0.3.3 | [Release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.3) | [Christmas in motion](BLOG_0.3.3.md) | [Checks](VERIFICHE_0.3.3.md) |
+| 0.3.2 | [Release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.2) | [Custom countdowns](BLOG_0.3.2.md) | [Checks](VERIFICHE_0.3.2.md) |
+| 0.3.1 | [Release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.1) | [GTA VI/Doomsday](BLOG_0.3.1.md) | [Checks](VERIFICHE_0.3.1.md) |
+| 0.3.0 | [Release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.0) | [Hall of Fame/seasons](BLOG_0.3.0.md) | [Checks](VERIFICHE_0.3.0.md) |
+| 0.2.9 | [Release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.9) | [Corrected package](BLOG_0.2.9.md) | [Checks](VERIFICHE_0.2.9.md) |
+| 0.2.8 | [Superseded release](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.2.8) | [Original announcement](BLOG_0.2.8.md) | [Checks and packaging gap](VERIFICHE_0.2.8.md) |
 
-- [Distribuzione 0.2.8: pacchetti, caricamento sul blog e aggiornamento Mint](DISTRIBUZIONE_0.2.8.md).
-- [Novità della release e testo per il blog](BLOG_0.2.8.md).
-- [Verifiche funzionali della 0.2.8 e limiti delle prove](VERIFICHE_0.2.8.md).
-- [Cronologia delle versioni](../CHANGELOG.md).
-
-## Utilizzo e aggiornamenti
-
-- [Guida utente EN/DE/FR](../public/guide/index.html).
-- [Aggiornare un Mint esistente e conservare i dati](../AGGIORNAMENTO_LINUX_MINT.txt).
-- [Protocollo aggiornamenti, firme, backup e recupero](PROTOCOLLO_AGGIORNAMENTI.md).
-- [Pubblicazione sul blog](../PUBBLICAZIONE_BLOG.txt).
-- [Pubblicazione su GitHub](PUBBLICAZIONE_GITHUB.txt).
-- [Relay GitHub → blog](RELAY_BLOG.txt).
-- [Decorazioni Halloween e loro durata](HALLOWEEN.md).
-
-La copia sul NAS è l'archivio di lavoro e distribuzione. Lo stato dell'installazione sul PC Mint va verificato dalla sua pagina Updates.
+[Historical 0.2.8 distribution](DISTRIBUZIONE_0.2.8.md) · [Full changelog](../CHANGELOG.md).
+The NAS copy is a working/distribution archive. Verify the actual store-device
+installation through its own Updates page.

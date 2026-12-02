@@ -1,40 +1,39 @@
-PULSE GIA INSTALLATO?
-Eseguire sudo bash deploy/upgrade-mint.sh dalla cartella estratta.
-Leggere AGGIORNAMENTO_LINUX_MINT.txt. Non ripetere il setup.
+PULSE 0.4.1 — LINUX MINT 22.x QUICK START
 
-PAGINA BIANCA SU UN PC GIA INSTALLATO?
-Usare il pacchetto PULSE-Diagnosi-Linux-Mint-0.3.3.zip oppure, da questa cartella:
+ALREADY INSTALLED?
+Run sudo bash deploy/upgrade-mint.sh from the extracted directory.
+Read AGGIORNAMENTO_LINUX_MINT.txt. Do not repeat setup.
+
+BLANK PAGE ON AN EXISTING INSTALLATION?
+Use the diagnostics-only package or run from the full package:
     sudo bash deploy/diagnose-mint.sh
-Copiare il file nella cartella diagnostica sulla USB e allegarlo alla chat.
-Non occorre reinstallare. I dettagli sono in DIAGNOSI_LINUX_MINT.txt.
-PULSE · DIETIKON 0.3.3 — LINUX MINT 22.x
+Copy the report from diagnostica/ to USB for support. No reinstallation is
+needed. See DIAGNOSI_LINUX_MINT.txt.
 
-PRIMA INSTALLAZIONE SU UN PC SENZA PULSE
-1. Estrarre completamente lo ZIP.
-2. Aprire il terminale nella cartella estratta.
-3. Eseguire:
+FIRST INSTALLATION ON A PC WITHOUT PULSE
+1. Extract the entire ZIP.
+2. Open a terminal in the extracted directory.
+3. Run:
        sudo bash deploy/install-mint.sh
-4. Aprire http://127.0.0.1:8080/setup
-   e usare il codice che appare alla fine dell'installazione.
-5. Completare la configurazione e inserire i contenuti.
-6. Dal proprio utente desktop, senza sudo:
+4. Open http://127.0.0.1:8080/setup and enter the code printed at the end.
+5. Complete setup and enter your content.
+6. As your desktop user, without sudo:
        pulse-enable-kiosk
        pulse-kiosk
 
-Per fermare la TV:
+Stop the TV with:
        pulse-kiosk --stop
 
-Per tutti i dettagli, backup, aggiornamenti, autologin e schermo:
+Full installation, backups, updates, autologin and screen settings:
        INSTALLAZIONE_LINUX_MINT.txt
 
-Non e necessario installare PHP manualmente: lo fa l'installer.
-Serve Internet durante l'installazione, un account sudo e Mint 22.x a 64 bit.
-Il pacchetto non contiene dati o credenziali. Il primo amministratore si
-crea durante il setup. Non eseguire l'installer su un server PULSE esistente.
+The installer installs PHP. Requirements: Internet during installation,
+a sudo account and 64-bit Mint 22.x. The package contains no store data or
+credentials. Create the first administrator during setup. Do not use the
+first-installation script on an existing PULSE server.
 
-Il server riparte automaticamente al riavvio. La TV parte all'accesso
-al desktop: per un'accensione senza intervento configurare l'autologin
-e il risparmio energetico come spiegato nella guida.
+The server starts automatically after reboot. The TV starts at desktop login;
+configure autologin and power management for unattended startup.
 
-Dalla versione 0.2.0 l'installer salva anche un rapporto in diagnostica/,
-con output, errori e verifiche finali. Il codice setup e oscurato nel file.
+Since 0.2.0, installation also saves output, errors and final checks in
+diagnostica/. The setup code is redacted in the report.

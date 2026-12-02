@@ -1,55 +1,52 @@
-PULSE 0.2.4 — GITHUB PUBBLICO -> ARUBA -> MINT
-============================================
-Questo percorso mantiene il servizio blog già presente sul Mint. Si configura
-sul hosting, senza comandi sul PC del negozio. Nessun token GitHub necessario.
-Richiede che ITALIANJOB97/Pulse sia pubblica e abbia una Release completa.
+PULSE — PUBLIC GITHUB -> ARUBA -> MINT
+======================================
+This preserves the existing Mint blog service. Configure hosting once; no
+commands on the store PC or GitHub token are needed. ITALIANJOB97/Pulse must
+be public and contain a complete release.
 
-REQUISITI
-PHP CLI 8.1+ con curl, sodium e mbstring; accesso HTTPS a api.github.com e
-release-assets.githubusercontent.com; processi Cron; cartella privata fuori
-dalla radice pubblica. Per pacchetti fino a 100 MB usare memory_limit >=256 MB.
+REQUIREMENTS
+PHP CLI 8.1+ with curl, sodium and mbstring; HTTPS access to api.github.com
+and release-assets.githubusercontent.com; Cron; a private directory outside
+the web root. Use memory_limit >=256 MB for packages up to 100 MB.
 
-CONFIGURAZIONE ARUBA UNA TANTUM
-1. Estrai PULSE-Relay-Hosting-0.2.4.zip. Carica i file di privata/ in una
-   cartella fuori dalla radice del sito (percorso reale da verificare nel tuo
-   piano), ad esempio /home/ACCOUNT/pulse-relay/. Non usare /myfile/Pulse/.
-2. Rinomina blog-relay-config.example.php in config.php. Imposta web_root
-   al percorso assoluto della radice pubblica e public_dir allo stesso
-   percorso seguito da /myfile/Pulse. Imposta config.php con permessi 600.
-   Non inserire alcun token. Eventuali credenziali della vecchia configurazione
-   privata vengono ignorate: puoi rimuoverle da quel file e revocarle.
-3. Pannello Aruba > Hosting Linux/WordPress > Processi Cron > Aggiungi Cron.
-   Seleziona PHP, non HTTP/HTTPS, e il percorso di blog-relay-cron.php.
-   Se richiede un comando completo, usa l’interprete PHP indicato dal pannello
-   seguito dal percorso dello script. Esempio solo se corrisponde al piano:
+ONE-TIME ARUBA CONFIGURATION
+1. Extract PULSE-Relay-Hosting-VERSION.zip. Upload privata/ contents to a
+   directory outside the public site root, e.g. /home/ACCOUNT/pulse-relay/.
+   Verify the actual path for your hosting plan; do not use /myfile/Pulse/.
+2. Rename blog-relay-config.example.php to config.php. Set web_root to the
+   absolute public-root path and public_dir to that path plus /myfile/Pulse.
+   Set config.php permissions to 600. Do not add a token. Old private-mode
+   credentials are ignored and can be removed/revoked.
+3. In Aruba's Linux/WordPress hosting panel, open Cron jobs and add a job.
+   Choose PHP, not HTTP/HTTPS, and the path to blog-relay-cron.php. If a full
+   command is required, use the PHP executable indicated by the panel, e.g.
    /usr/bin/php /home/ACCOUNT/pulse-relay/blog-relay-cron.php
-4. Pianifica ogni 15 minuti. Controlla ultima esecuzione e Dettagli log errore.
-   Esito previsto: "PULSE X.Y.Z available via blog."
-   Le pianificazioni Aruba sono in UTC; l’intervallo ogni 15 minuti resta valido
-   indipendentemente dal passaggio tra ora legale e solare.
-5. Escludi stable.json e stable.json.sig dalla cache/CDN del sito. Devono essere
-   raggiungibili direttamente sotto https://www.luigipranzo.com/myfile/Pulse/.
+   only if that matches your plan.
+4. Schedule every 15 minutes. Check the last execution/error-log details.
+   Expected: "PULSE X.Y.Z available via blog." Aruba schedules use UTC;
+   an every-15-minute interval is unaffected by daylight-saving changes.
+5. Exclude stable.json and stable.json.sig from site/CDN caching. They must
+   be directly accessible under https://www.luigipranzo.com/myfile/Pulse/.
+   Also exclude update.json and its signature when using the v4 protocol.
 
-Se il piano non permette script CLI o cartelle private, mantieni gli upload
-manuali PULSE-Blog sul sito oppure passa il Mint direttamente a GitHub con
-l’upgrade iniziale descritto in docs/PUBBLICAZIONE_GITHUB.txt.
+If the plan lacks CLI jobs or private directories, upload PULSE-Blog packages
+manually or switch Mint to GitHub with docs/PUBBLICAZIONE_GITHUB.txt.
 
-FUNZIONAMENTO
-Le nuove release vengono pubblicate con bin/release-github.py. Il relay prende
-blog-stable.json, la sua firma e pulse-X.Y.Z.zip dalla stessa release stabile.
-Verifica firma Ed25519, tag, versione, compatibilità, scadenza, dimensione e SHA-256.
-Pubblica lo ZIP prima del manifest; il Mint effettua una seconda verifica e
-crea il backup prima di installare. Se GitHub o il relay falliscono, rimane
-l’ultima versione pubblicata. Non vengono cancellati vecchi ZIP o dati del sito.
-Il blog pubblica i file del programma, non i dati del negozio. La chiave privata
-di firma non serve sul hosting e deve restare sul computer di sviluppo.
+OPERATION
+bin/release-github.py publishes new releases. The relay obtains blog-stable.json,
+its signature and pulse-X.Y.Z.zip from the same stable release. It verifies
+Ed25519, tag, version, compatibility, expiry, size and SHA-256, then publishes
+the ZIP before the manifest. Mint verifies again and backs up before installation.
+If GitHub/relay fails, the last published version remains. Old ZIPs and site data
+are not deleted. Only application files are published, not store data. The private
+signing key is not needed on hosting and stays on the development workstation.
 
-Gli allegati richiesti sulla GitHub Release sono cinque:
-pulse-X.Y.Z.zip, stable.json, stable.json.sig,
-blog-stable.json, blog-stable.json.sig.
-Un semplice commit non è un aggiornamento. Durante i due cambi atomici di
-manifest e firma un controllo può fallire: il Mint riprova senza installare
-file non verificati. Il solo upload di un pacchetto sul blog non attiva il cron.
+The original relay requires these five GitHub assets: pulse-X.Y.Z.zip,
+stable.json, stable.json.sig, blog-stable.json and blog-stable.json.sig.
+Current releases also include other platform/protocol/guide assets.
+A commit alone is not an update. Between atomic manifest/signature replacements,
+a check may fail; Mint retries without installing unverified files. Uploading a
+package alone does not enable Cron.
 
-Guida ufficiale Aruba:
+Official Aruba guide:
 https://guide.aruba.it/hosting-e-domini/hosting/hosting-linux/pannello-controllo-linux/processi-cron

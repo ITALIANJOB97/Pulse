@@ -1,24 +1,22 @@
-# Verifiche PULSE 0.2.7 — 30 ottobre 2026
+# PULSE 0.2.7 verification — 30 October 2026
 
-Modifiche: pipistrelli su rotte casuali a tutto schermo, ragnatele allineate ai
-quattro angoli, ragni discendenti, Docs e guida EN/DE/FR. Date e schema dati invariati.
+Random full-screen bats, flush corner webs, descending spiders and updated
+Docs/EN/DE/FR guides. Dates and database schema unchanged.
 
-- JavaScript: sintassi di seasonal.js e screen.js; 11 verifiche stagionali di base.
-- 160 rotte distinte, ingressi da tutti i lati, attraversamento delle zone alte e
-  basse, durata limitata, ingresso/uscita invisibili e keyframe ordinati.
-- Ciclo di vita: rinnovo del volo, nessun accumulo durante il polling, pausa/ripresa,
-  cambio live del movimento ridotto, effetti disattivati, archivi, scadenza e pulizia.
-- PHP: 34 controlli core, 44 stagionali/motto, 31 relay/origine e 70 protocollo/UI.
-- Migrazione PHP reale 0.2.6 → 0.2.7: tabelle, password, immagini, archivi,
-  impostazioni e chiave TV preservati. Pacchetto 0.2.6 verificato con firma e hash.
-- I test usano soltanto cartelle temporanee e dati fittizi.
+- JS syntax for seasonal.js/screen.js and 11 basic seasonal checks passed.
+- 160 distinct routes: all entry edges, high/low areas, bounded duration,
+  invisible entry/exit and ordered keyframes.
+- Flight renewal, bounded polling, pause/resume, live reduced-motion changes,
+  effects off, archives, expiry and cleanup verified.
+- PHP: 34 core, 44 season/motto, 31 relay/source and 70 protocol/UI checks passed.
+- Real PHP 0.2.6→0.2.7 migration preserved tables, passwords, images, archives,
+  settings and TV key. Original 0.2.6 signature/hash verified.
+- Only temporary directories and fictional data used.
 
-Limite di verifica: anteprima HTTP locale disponibile, ma il browser di controllo
-non parte per CryptUnprotectData failed nell'ambiente Windows. L'utente ha fornito
-uno screenshot e richiesto l'allineamento delle ragnatele: applicato con inset zero
-e transform-origin al centro. Nessuno screenshot finale verificato dall'agente e
-nessuna misura delle prestazioni sul Mint/Pi 3 reale.
+Limit: local HTTP preview was available, but browser automation could not start
+because of Windows `CryptUnprotectData failed`. User screenshot requested flush
+webs; applied zero inset and centered transform-origin. No final screenshot was
+verified by the agent, and no physical Mint/Pi performance was measured.
 
-Firma: chiave Ed25519 già riconosciuta dal Mint, senza rotazione. Il publisher
-supporta PULSE_SIGNING_KEY per leggerla dal percorso privato esistente; la chiave
-non viene copiata in Git o nei pacchetti pubblici.
+Signed with the deployed Ed25519 key, without rotation. PULSE_SIGNING_KEY lets
+the publisher use the existing private path without copying the key into Git or packages.

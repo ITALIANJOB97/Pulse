@@ -1,58 +1,51 @@
-PULSE 0.3.3 — FILE DA CARICARE SUL BLOG
-======================================
-NOVITÀ
-Decorazioni natalizie animate: Babbo Natale saluta, la renna saltella e
-lo schiaccianoci marcia o fa capolino. Percorsi e apparizioni casuali.
-Ghirlanda, neve, campanelle, Zuckerstangen e alberi con regali.
-Periodo automatico 1 dicembre-6 gennaio. Guide EN/DE/FR aggiornate.
-Dati e storico conservati, nessuna migrazione.
+PULSE 0.4.1 — BLOG UPLOAD PACKAGE
+================================
+Hall of Fame entry dates on cards, stories and administration. EN/DE/FR guides
+updated; historical dates, data and accounts preserved without schema migration.
 
-CARICAMENTO SU ARUBA
-1. Estrai PULSE-Blog-0.3.3.zip sul tuo computer.
-2. Apri sul hosting /myfile/Pulse/ del dominio www.luigipranzo.com.
-3. Carica il CONTENUTO della cartella Pulse estratta:
-       pulse-0.3.3.zip
+UPLOAD TO ARUBA
+1. Extract PULSE-Blog-0.4.1.zip on your computer.
+2. Open /myfile/Pulse/ on the www.luigipranzo.com hosting account.
+3. Upload the CONTENTS of the extracted Pulse directory:
+       pulse-0.4.1.zip
        stable.json
        stable.json.sig
        update.json
        update.json.sig
-       guide/ (sovrascrivi i file della guida esistente)
-4. Carica prima pulse-0.3.3.zip e guide/, poi i due file .sig.
-   Carica stable.json e update.json PER ULTIMI, sovrascrivendo i precedenti.
-   pulse-0.3.3.zip deve RESTARE COMPRESSO sul sito. Non creare Pulse/Pulse/
-   e non caricare soltanto lo ZIP esterno PULSE-Blog-0.3.3.zip.
-5. Apri entrambi i JSON e verifica versione 0.3.3. Sono firmati: non modificarli.
-   Escludi manifest e rispettive firme dalla cache/CDN e svuota la cache.
+       guide/ (replace existing guide files)
+4. Upload the application ZIP and guide first, then both .sig files. Upload
+   stable.json and update.json LAST, replacing their previous versions.
+   Keep pulse-0.4.1.zip COMPRESSED on the site. Do not create Pulse/Pulse/ or
+   upload only the outer PULSE-Blog-0.4.1.zip archive.
+5. Open both JSON files and confirm 0.4.1. They are signed: never edit them.
+   Exclude manifests/signatures from caching/CDN and clear existing cache.
 
-URL FINALI
-https://www.luigipranzo.com/myfile/Pulse/pulse-0.3.3.zip
+FINAL URLS — DIRECT ACCESS WITHOUT LOGIN OR WWW/NON-WWW REDIRECTS
+https://www.luigipranzo.com/myfile/Pulse/pulse-0.4.1.zip
 https://www.luigipranzo.com/myfile/Pulse/stable.json
 https://www.luigipranzo.com/myfile/Pulse/stable.json.sig
 https://www.luigipranzo.com/myfile/Pulse/update.json
 https://www.luigipranzo.com/myfile/Pulse/update.json.sig
 https://www.luigipranzo.com/myfile/Pulse/guide/index.html
-Accesso diretto senza login o redirect www/non-www.
 
-INSTALLARE SUBITO, SENZA ASPETTARE LA NOTTE
-Con servizio v4: amministrazione > Updates > Controlla aggiornamenti >
-Scarica e installa ora, poi conferma la 0.3.3. Il comando supera la finestra
-notturna, il rinvio precedente e l'impostazione automatica disattivata.
-Se il pulsante manca o il servizio è vecchio/guasto: scarica lo ZIP programma
-dal blog, estrailo sul Mint, apri il terminale nella cartella estratta e lancia:
+INSTALL NOW
+With service v4: Administration > Updates > Check for updates > Download and
+install now, then confirm 0.4.1. This overrides the night window, postponement
+and disabled automatic installation. If the button is missing or the service
+is old/broken, download/extract the application ZIP on Mint and run:
     sudo bash deploy/upgrade-mint.sh --channel blog
-Per mantenere GitHub usa --channel github. Questa procedura aggiorna subito
-anche il servizio root. Istruzioni complete: AGGIORNAMENTO_LINUX_MINT.txt.
+Use --channel github to retain GitHub. This also updates the root service.
+Full instructions: AGGIORNAMENTO_LINUX_MINT.txt.
 
-COMPATIBILITÀ
-stable.json: vecchi servizi blog v1, con il loro orario notturno.
-update.json: servizio v4, controllo ogni 6 ore oppure manuale.
-Mint collegati a GitHub: il solo caricamento sul blog non li aggiorna;
-serve la Release GitHub firmata oppure l'upgrade locale descritto sopra.
-Un normale aggiornamento automatico dell'app non sostituisce il servizio root.
+COMPATIBILITY
+stable.json supports legacy blog v1 services and their night window.
+update.json supports v4, with six-hour or manual checks. Blog uploads do not
+reach GitHub-configured devices: publish the signed GitHub release or upgrade
+locally. An ordinary automatic app update does not replace the root service.
 
-DATI ESISTENTI
-Firma, dimensione, SHA-256 e backup verificato prima dell'installazione.
-Database, account, foto e archivi restano in /var/lib/pulse. Non ripetere setup
-o l'installer iniziale. In caso di errore è previsto il ripristino.
-File pubblici: solo programma e guida; esclusi dati reali, account,
-credenziali e chiave privata di firma.
+EXISTING DATA
+Signature, size, SHA-256 and backup are verified before installation.
+Database, accounts, photos and archives stay in /var/lib/pulse. Do not repeat
+setup/initial installation. Failure recovery restores previous code and data.
+Public files contain application/guide only, not real store data, accounts,
+credentials or the private signing key.

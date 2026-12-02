@@ -1,19 +1,24 @@
-# Verifiche PULSE 0.2.0 — 17 ottobre 2026
+# PULSE 0.2.0 verification — 17 October 2026
 
-- PHP 8.3: sintassi, 33 controlli core, backup/ripristino, funzioni 0.2.0.
-- Migrazione reale del codice 0.1.1 estratto dal vecchio ZIP verso 0.2.0 su database di prova: utenti/password, tabelle contenuti, immagini, impostazioni, chiave TV e snapshot conservati.
-- Chrome: setup, accesso, CSRF, upload, moduli, backup, lingue, amministrazione mobile, entrambe le notifiche.
-- Schermate TV Full HD/4K e DE/EN/FR: foto intere, team unico con 30/60 persone, didascalie 200 caratteri, sei/sette giorni e totale trasferimenti, quattro Team Targets compreso Service/Ticket.
-- UI aggiornamenti gestita: pianificazione in Europe/Zurich, fonte protetta, domenica, totale Service/Ticket, guida multilingua, manutenzione HTTP 503 e health HTTP 200.
-- 27 test Linux del servizio: backup reale SQLite/ZIP/media, conservazione dati, controlli pacchetti/percorsi, bootstrap iniziale e permessi con umask di produzione, finestre/pausa/rinvio, blocco ritentativi, compatibilità, rollback di codice/database/immagini e recupero dopo interruzione prima/dopo il commit.
-- In questi test Linux i comandi PHP e systemd sono simulati. Non è stata effettuata qui una installazione completa su un PC Linux Mint reale. Restano da verificare sul PC del negozio riavvio, servizi effettivi e accesso HTTPS al blog dalla rete aziendale.
-- Firma Ed25519: firma valida, manifest modificato, chiave errata e firma malformata.
-- 7 test dei rapporti diagnostici e compatibilità supporti USB.
-- 22 pagine guida HTML: collegamenti locali validi e layout desktop/mobile controllato.
+- PHP 8.3 syntax, 33 core checks, backup/restore and 0.2.0 features passed.
+- Real migration from the original 0.1.1 ZIP to 0.2.0 on test data preserved
+  users/passwords, content tables, images, settings, TV key and snapshots.
+- Chrome: setup, login, CSRF, uploads, forms, backups, languages, mobile admin
+  and both availability/installation notices verified.
+- Full HD/4K and EN/DE/FR: full photos; one-page team of 30/60 people; 200-character
+  captions; six/seven transfer days and totals; four Team Targets including Service/Ticket.
+- Managed update UI: Europe/Zurich schedule, protected source, Sunday, Service/Ticket
+  total, multilingual guide, maintenance HTTP 503 and health HTTP 200 verified.
+- 27 Linux updater tests: real SQLite/ZIP/media backup, data preservation,
+  package/path checks, bootstrap, production umask/permissions, windows/pause/postpone,
+  retry blocking, compatibility, code/DB/media rollback and interruption before/after commit.
+- Linux PHP/systemd commands were simulated; no full physical Mint installation.
+  Reboot, actual services and corporate-network HTTPS still need store-PC checks.
+- Ed25519: valid signature, altered manifest, wrong key and malformed signature.
+- Seven diagnostic/USB compatibility tests; 22 HTML guide pages with valid local
+  links and checked desktop/mobile layout.
 
-Tutti i dati delle prove sono in cartelle temporanee, fuori dai pacchetti.
-Il server di anteprima usa dati dimostrativi isolati e non il database del negozio.
-La cartella storage distribuita contiene soltanto .gitkeep.
-La chiave privata .release-private/signing.key non entra negli ZIP.
-
-Il pacchetto di aggiornamento non è stato installato sul PC del negozio e i file non sono ancora stati caricati sul blog.
+All tests use temporary data outside packages; the preview has an isolated demo
+database. Distributed storage contains only .gitkeep. Private signing key is
+excluded from ZIPs. At this report date, the update was not installed on the
+store PC and files had not been uploaded to the blog.

@@ -1,55 +1,44 @@
-PULSE 0.2.4 - BACKUP COMPLETO E RECUPERO R2
-
-Questo nuovo kit corregge entrambi i blocchi osservati:
+PULSE 0.2.4 — FULL BACKUP AND R2 RECOVERY
+Historical kit for two observed failures:
 - name 'NoRedirect' is not defined
 - Release directory already exists
 
-Sul PC Linux Mint 22.x a 64 bit con PULSE gia configurato:
-1. Estrai completamente lo ZIP.
-2. Apri la cartella PULSE-Backup-Recupero-0.2.4-R2.
-3. Clic destro in uno spazio vuoto -> Apri nel terminale.
-4. Esegui:
+On configured 64-bit Linux Mint 22.x:
+1. Fully extract the ZIP and open PULSE-Backup-Recupero-0.2.4-R2.
+2. Right-click empty space > Open in Terminal.
+3. Run:
+       sudo bash backup-e-aggiorna.sh
+4. Enter the PC password and wait without switching it off. PULSE is temporarily
+   unavailable during backup.
+5. Expected success message: VERIFICATO: versione attiva 0.2.4.
+6. Open http://127.0.0.1:8080/admin and press Ctrl+Shift+R.
 
-   sudo bash backup-e-aggiorna.sh
+The kit reuses the original 0.2.4 package after SHA-256 verification. Before
+updating, it saves all PULSE data, users/passwords, photos, settings, archives,
+existing backups, code and configuration. It verifies SQLite integrity and
+every archived file. WAL changes are incorporated into the consistent DB copy.
 
-5. Inserisci la password del PC e attendi senza spegnerlo.
-   Durante il backup PULSE e temporaneamente non disponibile.
-6. Al termine deve comparire: VERIFICATO: versione attiva 0.2.4.
-7. Apri http://127.0.0.1:8080/admin e premi Ctrl+Shift+R.
+The full backup remains in /var/backups/pulse-full. A user-readable copy is
+created in ~/PULSE-Backup; copy it and its .sha256 to USB. This contains private
+data: keep it private and share only the diagnostica/ report for support.
 
-Il kit riusa il pacchetto originale 0.2.4 verificandone SHA-256.
-Prima dell'aggiornamento salva tutti i dati di PULSE, utenti, password,
-foto, impostazioni, archivi, backup gia presenti, codice e configurazione.
-Verifica l'integrita SQLite e il contenuto di ogni file archiviato.
-I file WAL vengono incorporati nella copia coerente del database.
+Only after backup and copy verification, the inactive 0.2.4 directory is preserved
+under a unique .preserved-... name, then 0.2.4 is installed. Nothing is deleted.
+Normal installation backup/rollback also remain active. The manual command does
+not wait for the previously postponed 28 October date. Backup/copy failure aborts
+the update. If 0.2.4 is already active, only the service is repaired.
 
-Il backup completo viene conservato in /var/backups/pulse-full.
-Una copia leggibile dal tuo utente viene creata nella cartella personale
-PULSE-Backup: apri Home -> PULSE-Backup e copiala su USB insieme a .sha256.
-Il backup contiene dati riservati: conservarlo privatamente.
-Per la diagnosi condividere soltanto il rapporto nella cartella diagnostica.
+Do not run install-mint.sh or repeat setup. The kit neither formats the PC nor
+changes PULSE accounts. Updates retain the existing public GitHub channel;
+the new update.json protocol is not enabled by this kit.
 
-Solo dopo il backup e la verifica il kit conserva la cartella 0.2.4 inattiva
-con un nome .preserved-... e installa la 0.2.4. Non cancella la cartella.
-L'installazione mantiene anche il normale backup e rollback automatico.
-Il comando manuale non aspetta il rinvio al 28 ottobre.
-Se il backup o la sua copia falliscono, l'aggiornamento non parte.
-Se la 0.2.4 e gia attiva, ripara solo il servizio senza reinstallare i dati.
+ON FAILURE
+Keep diagnostica/PULSE-RECUPERO-R2-*.txt. Filenames are case-sensitive: .txt,
+not .TXT. Read the active version with sudo cat /opt/pulse/current/VERSION.
 
-Non avviare install-mint.sh e non ripetere la configurazione iniziale.
-Il kit non formatta il PC e non cambia gli account PULSE.
-Gli aggiornamenti futuri restano sul canale pubblico GitHub esistente.
-Il nuovo protocollo update.json non viene attivato da questo kit.
-
-Se il comando termina con errore:
-Apri diagnostica nella cartella del kit e passa il file PULSE-RECUPERO-R2-*.txt.
-I nomi sono sensibili a maiuscole/minuscole: l'estensione e .txt, non .TXT.
-Per leggere la versione da terminale usare: sudo cat /opt/pulse/current/VERSION
-
-RECUPERO DEL BACKUP COMPLETO
-Il file .tar.gz contiene i percorsi relativi opt/pulse, var/lib/pulse,
-var/lib/pulse-updater e le configurazioni PULSE presenti in etc e usr/local.
-Il manifest PULSE-BACKUP-MANIFEST.json registra hash, nomi e versione.
-Non e il formato ZIP da importare nella Dashboard. Non estrarlo sul sistema
-mentre i servizi sono attivi. In caso di necessita usare una procedura di
-ripristino assistita e conservare sempre anche l'installazione attuale.
+FULL BACKUP RECOVERY
+The .tar.gz contains relative paths opt/pulse, var/lib/pulse, var/lib/pulse-updater
+and existing PULSE configuration under etc and usr/local. The manifest
+PULSE-BACKUP-MANIFEST.json records hashes, names and version. This is not a ZIP
+import for the dashboard. Do not extract it over a live system. Use an assisted
+restore procedure and retain the current installation as well.

@@ -1,11 +1,17 @@
-# PULSE 0.3.3: il Natale si mette in movimento
+# PULSE 0.3.3: Christmas in motion
 
-Babbo Natale saluta dalla slitta, la renna saltella e lo schiaccianoci marcia o fa capolino dai lati. I personaggi entrano, escono e scelgono percorsi casuali a ogni apparizione, con intervalli di 5–15 secondi tra una visita e la successiva.
+Santa waves from his sleigh, reindeer hop and nutcrackers march or peek from the
+edges. Characters enter, leave and choose random routes, with 5–15-second gaps
+between visits. Lit garlands, bells, stars, snow, candy canes and trees with
+presents complete the frame. All artwork is bundled for offline operation.
 
-La cornice si arricchisce di ghirlande illuminate, campanelle, stelle, neve, Zuckerstangen e alberi con regali. Le illustrazioni sono incluse nell’app: gli addobbi funzionano anche senza Internet.
+Christmas appears automatically **1 December–6 January inclusive**, Europe/Zurich.
+Pause and reduced-motion preferences are respected. Settings can disable the
+decorations or keep them static by disabling celebratory animations.
 
-Le decorazioni natalizie compaiono automaticamente **dal 1 dicembre al 6 gennaio compresi**, secondo il fuso Europe/Zurich. Pausa e preferenze di movimento ridotto sono rispettate. Dalle impostazioni si possono disattivare le decorazioni o mantenerle statiche disattivando le animazioni celebrative.
+Data, accounts, images and history are retained. No repeated setup is needed;
+the service creates and verifies a backup before installation.
 
-L’aggiornamento conserva dati, account, immagini e storico. Non occorre rifare la configurazione iniziale. Il servizio crea e verifica il backup prima dell’installazione.
-
-[Release e download](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.3) · [Guida](https://www.luigipranzo.com/myfile/Pulse/guide/de/settings.html) · [Decorazioni e calendario](DECORAZIONI_STAGIONALI.md)
+[Release/downloads](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.3) ·
+[Guide](https://www.luigipranzo.com/myfile/Pulse/guide/en/settings.html) ·
+[Decorations/calendar](DECORAZIONI_STAGIONALI.md)

@@ -1,53 +1,67 @@
-# Hall of Fame e premio condiviso — PULSE 0.3.0
+# Hall of Fame and shared monthly awards
 
-## Inserire una persona
+Introduced in PULSE 0.3.0; entry-date display added in 0.4.1.
 
-In Amministrazione → Mitarbeiter scegliere **Rimuovi…**. La pagina propone due scelte distinte:
+## Add a person
 
-1. **Hall of Fame**: inserire una dedica facoltativa in DE, EN e FR, fino a 500 caratteri per lingua, quindi confermare. Nome e foto vengono conservati; la persona esce dal team attivo.
-2. **Elimina**: rimuovere la persona senza creare una card Hall of Fame, con conferma esplicita.
+In Administration → Employees, choose **Remove…**:
 
-Le foto usate negli archivi e lo storico già salvato restano disponibili. I contenuti correnti che richiedono una persona attiva (premio, ruoli, podio) non mostrano più una persona rimossa: assegnarli al team attuale.
+1. **Hall of Fame:** optionally add a tribute in EN/DE/FR, up to 500 characters
+   per language, then confirm. The name/photo are retained and the person leaves
+   the active team.
+2. **Delete:** remove the person without a Hall card, with explicit confirmation.
 
-In **Hall of Fame** si possono modificare nome, foto e dedica, oppure rimuovere una card. Non viene ricreato un Mitarbeiter attivo. La dedica usa la lingua TV con ripiego EN/DE/FR se manca la traduzione.
+Archived photos and history remain available. Current awards, roles and podiums
+require active employees, so reassign them to the current team after removal.
+In **Hall of Fame**, edit name/photo/tribute or remove a card. Editing does not
+recreate an active employee. Tributes follow the TV language, falling back to
+available EN/DE/FR text.
 
-## Data d’ingresso
+## Original entry date
 
-La data originale d’ingresso viene salvata automaticamente quando la persona passa
-dal team alla Hall of Fame. Dalla versione 0.4.1 questa data è
-visibile sotto il nome nelle card TV, nella pagina Storie e nell’amministrazione,
-compresa la schermata di modifica. Esempio DE: **Aufgenommen am 22.10.2026**.
-Le etichette sono disponibili anche in EN e FR.
+The original timestamp is saved automatically when an employee enters the Hall.
+Since 0.4.1, its date appears below the name on TV cards, stories, administration
+cards and the editor. Example: **Inducted on 22.10.2026**. Labels support EN/DE/FR.
 
-Si usa il giorno del fuso **Europe/Zurich**, nel formato `GG.MM.AAAA`, anche se il
-browser ha un fuso diverso. Per chi è già presente viene usata la data salvata;
-non viene sostituita con la data dell’aggiornamento. Modificare nome, foto o dedica
-non cambia l’ingresso e non rinnova la priorità. La data è di sola lettura.
-Se un vecchio dato importato non contiene una data valida, compare una dicitura
-di data non disponibile; non viene inventata una data. Nessuna migrazione SQLite.
+Dates use **Europe/Zurich** and `DD.MM.YYYY`, even if the browser is in another
+timezone. Existing members retain their saved date, not the update date. Changing
+the name, photo or tribute neither changes the entry date nor renews priority.
+The date is read-only. Missing/invalid imported timestamps show an unavailable
+label rather than an invented date. No SQLite migration.
 
-Disponibile nell’[aggiornamento 0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)
-per Mint e Raspberry. Non occorre reinserire le persone già presenti.
+Available in [0.4.1 for Mint and Raspberry](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1).
+Existing members do not need to be re-entered.
 
-## Due schermate TV
+## Two TV pages
 
-- **Hall of Fame**: titolo centrale con stemma dorato e card con foto intera, nome e data d’ingresso. Al massimo sei card per schermata, con paginazione automatica.
-- **Hall of Fame · Storie**: foto, nome, data d’ingresso e dedica centrata. Ogni passaggio sceglie una persona; il ciclo casuale mostra tutti i membri eleggibili prima di ripartire ed evita ripetizioni consecutive quando possibile.
+- **Hall of Fame:** centered title/gold emblem and cards with full photo, name
+  and date. At most six cards per screen, with automatic pagination.
+- **Hall of Fame · Stories:** photo, name, date and centered tribute. Each visit
+  selects a person; the random cycle covers all eligible members before repeating
+  and avoids consecutive repeats when possible.
 
-Le due pagine si attivano separatamente in Impostazioni. Se la raccolta è vuota, vengono saltate.
+Enable the pages separately in Settings. Empty collections are skipped.
+New members receive priority until the same Swiss local time seven days after
+entry. Stories rotate among newcomers during that period, then use the full
+collection. The grid always includes everyone. Edits do not extend priority.
+Expiry continues while offline using server time from the last successful refresh.
 
-Ogni nuova persona ha priorità dalla data e ora dell’inserimento fino alla stessa ora sette giorni dopo, nel fuso Europe/Zurich. Durante questo periodo la pagina Storie alterna i nuovi membri; dopo la scadenza torna all’intera raccolta. La griglia mostra sempre tutti. Modificare una dedica o una foto non prolunga la priorità. La scadenza continua a funzionare sulla TV anche durante una perdita della connessione, usando l’orario del server ricevuto all’ultimo aggiornamento.
+## Two Employees of the Month
 
-## Due Mitarbeiter del mese
+In Content → Employee of the Month, choose the month and first employee. The
+optional second employee must be different. Both share the page equally and use
+one message. Leave the second blank for a single award, or both blank to remove
+that month's award. Existing single awards and archives remain readable.
 
-In Contenuti → Mitarbeiter del mese scegliere il mese e il primo nominativo. Il secondo è facoltativo e deve essere diverso. Entrambi compaiono sulla stessa pagina con pari spazio e un messaggio condiviso. Lasciare il secondo vuoto per il premio singolo; lasciare entrambi vuoti per rimuovere il premio del mese. I premi singoli e gli archivi precedenti restano leggibili.
+## Data, backups and checks
 
-## Dati e compatibilità
+Hall content is stored as `hall/all`, with no SQLite schema change. Transfer is
+transactional: a failed save leaves the employee active. Daily, weekly and manual
+backups include tributes/photos. Existing archives are not rewritten.
+Tests: `php tests/hall-awards.php` and `node tests/people.cjs`.
 
-La Hall of Fame usa il contenuto globale `hall/all`, senza modificare lo schema SQLite. Il trasferimento dal team alla Hall avviene in una transazione: se il salvataggio fallisce, il Mitarbeiter rimane nel team. Backup giornalieri, settimanali e manuali includono dediche e fotografie. Gli archivi precedenti non vengono riscritti. Test: `php tests/hall-awards.php` e `node tests/people.cjs`.
-
-Verifiche del 1 dicembre: 65 controlli PHP superati; suite JavaScript persone
-superata anche con fuso del processo Pacific/Honolulu, inclusi mezzanotte svizzera,
-ora legale e dati mancanti/non validi. Browser: sei date visibili in Full HD,
-pagina Storie, etichette EN/DE/FR e amministrazione a 390 px senza tagli orizzontali.
-Le anteprime usano persone e dati fittizi, separati dalle installazioni delle filiali.
+1 December verification: 65 PHP checks and the people JavaScript suite passed,
+including with process timezone Pacific/Honolulu, Swiss midnight, DST and invalid
+dates. Browser checks covered six Full HD cards, stories, EN/DE/FR labels and
+390 px administration without horizontal clipping. All previews use fictional
+people/data, separate from store installations.

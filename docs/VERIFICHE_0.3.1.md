@@ -1,37 +1,50 @@
-# Verifiche PULSE 0.3.1
+# PULSE 0.3.1 verification
 
-13 novembre 2026. PHP 8.3.36 su Windows, Node.js 26.13.0 e Python 3.14. Test con database e storage temporanei separati; nessun accesso al database del PC Mint.
+13 November 2026. Windows PHP 8.3.36, Node.js 26.13.0 and Python 3.14, with separate
+temporary database/storage and no access to the store Mint database.
 
-## Funzioni e regressioni
+## Functional regressions
 
-- `tests/countdowns.php`: 112 controlli superati. Confini delle due date svizzere, UTC, interruttori indipendenti, moduli precedenti, rifiuto CSRF, vecchie form, esclusione dagli archivi, 29 JPEG decodificabili e traduzioni EN/DE/FR.
-- `tests/countdowns.cjs`: 15 controlli superati. Giorni/ore/minuti/secondi, zero, scadenza precisa, archivio, selezione casuale senza ripetizioni immediate e restrizione ai percorsi locali previsti.
-- PHP: core (34), Hall of Fame/premi/Carnevale (53), stagioni/motto (44), podio decimale (20), Team Targets (46), protocollo aggiornamenti (77), relay (31), firme Ed25519 e suite `features-020.php` superati.
-- Node: `seasonal.cjs` e `people.cjs` superati, comprese selezione Hall of Fame, festività, animazioni, pausa, movimento ridotto e scadenze.
-- Sintassi PHP controllata in `app/` e nei nuovi test; sintassi JS verificata. `git diff --check` senza errori.
+- tests/countdowns.php: 112 checks passed, including Swiss/UTC date boundaries,
+  independent toggles, legacy modules/forms, CSRF, archive exclusion, 29 decodable
+  JPEGs and EN/DE/FR translations.
+- tests/countdowns.cjs: 15 checks, day/hour/minute/second arithmetic, zero/exact
+  expiry, archives, random selection without immediate repeats and allowed local paths.
+- PHP core 34, Hall/awards/Carnival 53, seasons/motto 44, podium 20, Team Targets 46,
+  update protocol 77, relay 31, signatures and features-020 passed.
+- Node seasonal.cjs/people.cjs passed: Hall, seasons, animations, pause, reduced
+  motion and expiry. PHP/JS syntax and git diff --check passed.
 
-## Prova nel browser
+## Browser
 
-Preview locale con PHP e dati fittizi, viewport TV 1920 × 1080:
+Local PHP/demo data, 1920×1080 TV:
 
-- Entrambe le pagine visualizzate, con immagini locali, date corrette e cifre leggibili. Nessun overflow nelle aree di titolo e contatore; console della pagina TV senza errori.
-- Disattivazione di GTA VI dalle Impostazioni, salvataggio e rimozione dalla TV aperta al controllo successivo. Doomsday resta disponibile. Riattivazione salvata e pagina nuovamente presente.
-- Simulazione separata del 15 dicembre 2026, ore 23:59:45: countdown Doomsday visibile in francese; allo scadere passa alla pagina ordinaria ed elimina il pulsante di navigazione, con rotazione in pausa e API di aggiornamento simulata non disponibile.
-- Impostazioni lasciate aperte durante la stessa simulazione: interruttore e sezione dei countdown rimossi automaticamente. I router di simulazione sono esterni al repository e non sono inclusi nei pacchetti.
-- Anteprime salvate nella cartella di lavoro locale `PULSE-0.3.1`.
+- Both pages displayed local images/correct dates/readable digits, without
+  title/counter overflow or TV console errors.
+- Disabled GTA VI in Settings; open TV removed it on next poll while Doomsday
+  remained. Re-enabling restored the page.
+- Simulated 15 December 2026, 23:59:45: French Doomsday expired into a normal
+  page and removed navigation, with rotation paused and the refresh API unavailable.
+- Open Settings also removed the toggle/section at expiry. Simulation routers
+  were outside the repository/packages. Local previews saved under PULSE-0.3.1.
 
-## Pacchetto e integrità
+## Package integrity
 
-Il pacchetto di prova è stato accettato dai validatori originali delle release 0.2.4 e 0.2.7. Gli stessi validatori rifiutano ancora un launcher non ammesso in radice e un checksum alterato. Il validatore corrente viene eseguito anche dal costruttore dello ZIP.
+Original 0.2.4/0.2.7 validators accepted the review ZIP and still rejected an
+unsupported root launcher and altered checksum. The current validator also runs
+in the builder. tests/countdown-package.py checks all 29 images byte-for-byte,
+provenance SHA-256/internal manifest and absence of runtime data. Total image size:
+9,775,520 bytes. Only expected countdown JPEG paths are handled as binary.
 
-`tests/countdown-package.py` verifica che tutte le 29 immagini siano presenti, con byte identici agli asset locali, SHA-256 coerente con il registro di provenienza e il manifest interno; nessun dato runtime viene incluso. Le immagini occupano complessivamente 9.775.520 byte. Il costruttore gestisce come binari soltanto i JPEG nei percorsi countdown previsti.
+Validation is repeated on final packages; exact hashes/sizes are in signed
+manifests/.sha256 files. Public-download results are retained with artifacts.
+Public key unchanged; private key excluded from Git/ZIPs.
 
-La convalida viene ripetuta sul pacchetto finale prima della pubblicazione. SHA-256 e dimensioni esatti sono nei manifest firmati e nei file `.sha256`; gli esiti della verifica pubblica sono salvati con gli artefatti di distribuzione. La chiave pubblica rimane invariata e la chiave privata non entra negli ZIP o in Git.
+## Limits
 
-## Limiti della verifica
-
-Il PC Mint, il timer systemd e l'installazione reale non sono stati raggiunti da questa sessione. Nessuna nuova prova di aggiornamento root o ripristino Linux viene dichiarata. Le parti Linux dell'updater non sono modificate.
-
-La suite browser preesistente `targets-decimals.cjs` non è stata eseguita: il modulo Playwright non è installato nel nuovo checkout temporaneo. La suite PHP Team Targets è passata; le nuove pagine sono state provate nel browser tramite l'ambiente desktop. Non sono state misurate le prestazioni su Raspberry Pi 3 o sulla TV del negozio.
-
-Le date d'uscita sono quelle confermate dalle fonti al 13 novembre 2026; non viene effettuata una ricerca automatica di eventuali rinvii. Vedere [COUNTDOWN_TEMPORANEI.md](COUNTDOWN_TEMPORANEI.md).
+No access to store Mint, systemd timer or actual installation; no new Linux root
+upgrade/restore claim. Linux updater code unchanged. targets-decimals.cjs was not
+run because Playwright was absent in the temporary checkout. PHP Team Targets
+passed; new pages were checked through the desktop browser. No physical Pi 3/TV
+performance measurements. Dates reflect sources consulted on 13 November, without
+automatic postponement searches. [Configured dates](COUNTDOWN_TEMPORANEI.md).

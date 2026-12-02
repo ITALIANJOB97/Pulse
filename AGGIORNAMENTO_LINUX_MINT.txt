@@ -1,71 +1,68 @@
-PULSE 0.3.3 — AGGIORNARE SUBITO UN MINT ESISTENTE
+PULSE 0.4.1 — UPDATE AN EXISTING MINT INSTALLATION
 ================================================
-Decorazioni natalizie con personaggi animati e apparizioni casuali.
-Conserva dati, utenti, foto e storico senza migrazioni dello schema.
+Hall of Fame entry dates, signed packages and preserved data, users, photos
+and history. No database schema migration.
 
-ABILITARE IL PULSANTE CON DASHBOARD 0.2.7 E SERVIZIO PRECEDENTE
-Dopo avere estratto la release 0.3.3 sul Mint, aprire il terminale nella
-cartella contenente deploy/ ed eseguire, per il canale GitHub:
+ENABLE THE BUTTON ON DASHBOARD 0.2.7 WITH AN OLDER SERVICE
+Extract release 0.4.1 on Mint and open a terminal in the directory containing
+deploy/. For the GitHub channel, run:
     sudo python3 deploy/updater.py bootstrap --source "$PWD" --channel github
-Attendere il termine senza errori, ricaricare Updates e premere Controlla
-aggiornamenti. Al termine del controllo compare Scarica e installa ora.
-Questo aggiorna solo il servizio. Dettagli: docs/ABILITARE_AGGIORNAMENTO_IMMEDIATO.md.
+Wait for success, reload Updates and select Check for updates. Download and
+install now appears after the check. This updates the service only.
+Details: docs/ABILITARE_AGGIORNAMENTO_IMMEDIATO.md.
 
-SE È GIÀ PRESENTE IL SERVIZIO V4
-1. Pubblica la release sulla fonte usata dal Mint (blog o GitHub).
-2. Apri amministrazione > Updates e premi Controlla aggiornamenti.
-3. Verifica la versione 0.3.3 e premi Scarica e installa ora (nella lingua
-   selezionata). Conferma: il servizio scarica e installa anche di giorno,
-   con installazione automatica disattivata o rinvio precedente.
-4. Attendi il backup, la verifica e la conferma di versione installata.
-   Il timer attivo legge normalmente il comando entro circa 15 secondi;
-   download e backup richiedono ulteriore tempo. Non spegnere il PC.
-Annulla download ferma il trasferimento, non un'installazione già iniziata.
+IF SERVICE V4 IS ALREADY INSTALLED
+1. Publish the release to the source configured on Mint (blog or GitHub).
+2. Open Administration > Updates and select Check for updates.
+3. Check that 0.4.1 is offered, select Download and install now (in the
+   selected language), and confirm. This also works during the day, with
+   automatic updates disabled or a previous postponement in place.
+4. Wait for backup, verification and installation confirmation. The active
+   timer normally reads the request within about 15 seconds; download and
+   backup take additional time. Do not switch the PC off.
+Cancel download stops a transfer, not an installation already in progress.
 
-SE IL PULSANTE MANCA O IL SERVIZIO È PRECEDENTE/GUASTO
-Il caricamento sul blog non sostituisce il servizio root. Per aggiornare ORA,
-senza attendere la notte, sul PC Mint:
-1. Scarica il pacchetto pubblicato:
-   https://www.luigipranzo.com/myfile/Pulse/pulse-0.3.3.zip
-   Oppure trasferisci via USB PULSE-Dietikon-Linux-Mint-0.3.3.zip.
-2. Estrai lo ZIP e apri il terminale nella cartella
-   PULSE-Dietikon-Linux-Mint-0.3.3 (contiene deploy/).
-3. Per usare il blog esegui:
+IF THE BUTTON IS MISSING OR THE SERVICE IS OLD/BROKEN
+Uploading to the blog does not replace the privileged root service.
+To update immediately on Mint:
+1. Download the published package:
+   https://github.com/ITALIANJOB97/Pulse/releases/download/v0.4.1/pulse-0.4.1.zip
+   Or transfer PULSE-Dietikon-Linux-Mint-0.4.1.zip by USB.
+2. Extract the ZIP and open a terminal in PULSE-Dietikon-Linux-Mint-0.4.1
+   (the directory containing deploy/).
+3. For the blog channel:
        sudo bash deploy/upgrade-mint.sh --channel blog
-   Per mantenere il canale GitHub esegui invece:
+   To retain GitHub:
        sudo bash deploy/upgrade-mint.sh --channel github
-   Scegli lo stesso canale indicato nelle impostazioni del Mint.
-4. Il comando aggiorna subito l'applicazione e installa il servizio v4.
-   Apri http://127.0.0.1:8080/admin con le credenziali esistenti.
-5. Controlla la versione 0.3.3, verifica team e foto esistenti, quindi apri
-   la TV. Gli addobbi natalizi compaiono dal 1 dicembre al 6 gennaio.
-   Il rapporto è in diagnostica/ accanto al pacchetto estratto.
-   I futuri aggiornamenti usano Scarica e installa ora.
-Non eseguire install-mint.sh, non ripetere setup e non cancellare i dati.
+   Choose the source shown in the existing Mint settings.
+4. The command updates the application immediately and installs the update
+   service. Open http://127.0.0.1:8080/admin with the existing credentials.
+5. Check version 0.4.1, existing team/photos and TV output. The report is in
+   diagnostica/ beside the extracted package. Future releases can use
+   Download and install now.
+Do not run install-mint.sh, repeat setup or delete data.
 
-SE 0.3.3 È GIÀ INSTALLATA MA MANCA ANCORA IL SERVIZIO V4
-L'installazione rifiuta la stessa versione per evitare reinstallazioni.
-Dalla release estratta, solo per attivare il servizio aggiornamenti:
+IF THE APPLICATION IS ALREADY CURRENT BUT THE SERVICE IS STILL OLD
+Installing the same application version is refused. From the extracted
+release, activate only the update service with:
     sudo python3 deploy/updater.py bootstrap --source "$PWD" --channel blog
-Oppure --channel github per mantenere GitHub. Non reinstalla l'applicazione.
+Or use --channel github to retain GitHub. This does not reinstall the app.
 
-DATI E VERIFICHE
-Database, amministratori/password, Mitarbeiter, immagini, contenuti,
-impostazioni e archivi restano in /var/lib/pulse. Prima del cambio di codice
-il servizio crea e verifica un backup. In caso di errore è previsto il
-ripristino della versione precedente e dei dati. Nessuna migrazione SQLite.
-La Hall of Fame inizialmente è vuota: nessuna persona viene spostata
-automaticamente e i premi mensili esistenti mantengono il loro vincitore.
+DATA AND VERIFICATION
+Database, administrators/passwords, employees, images, content, settings
+and archives stay in /var/lib/pulse. Before switching code, the service
+creates and verifies a backup. Failure recovery restores previous code and
+data. Hall of Fame members are never transferred automatically and existing
+monthly awards retain their winners. Original Hall entry dates are preserved.
 
-FONTE E ORARIO
-Caricare il blog aggiorna solo i Mint collegati al blog. Quelli collegati a
-GitHub richiedono la corrispondente Release GitHub firmata o l'upgrade locale.
-Il normale ZIP automatico conserva servizio e canale già configurati.
-V4 controlla la rete ogni 6 ore; Controlla aggiornamenti anticipa il controllo.
-Senza richiesta immediata resta la finestra configurata (di norma 03:00–04:00,
-Europe/Zurich), con PC acceso, online e aggiornamenti automatici attivi.
+SOURCE AND SCHEDULE
+Blog uploads only reach devices using the blog. GitHub devices need the
+corresponding signed GitHub release or a local upgrade. Automatic packages
+preserve the installed service/channel. V4 checks every six hours; Check for
+updates requests an earlier check. Without an immediate request, installation
+uses the configured window (normally 03:00–04:00 Europe/Zurich), with the PC
+powered on, online and automatic updates enabled.
 
-IN CASO DI ERRORE
-Conserva il rapporto diagnostica/ e i dati esistenti. Puoi eseguire anche
-sudo bash deploy/diagnose-mint.sh e copiare il rapporto su USB.
-Non cancellare /var/lib/pulse e non ripetere la configurazione iniziale.
+ON FAILURE
+Keep diagnostica/ and existing data. Run sudo bash deploy/diagnose-mint.sh
+and copy the report to USB if needed. Do not delete /var/lib/pulse or repeat setup.

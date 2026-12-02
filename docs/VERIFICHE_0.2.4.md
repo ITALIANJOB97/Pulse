@@ -1,12 +1,20 @@
-# PULSE 0.2.4 — decimali e GitHub pubblico
+# PULSE 0.2.4 — decimals and public GitHub
 
-- 20 regressioni PHP del Service Podium: 0.6, 0.8, 1.25, virgola, zero, valori piccoli e limiti; rifiuto di input invalidi senza sovrascrivere i dati; dipendenti inattivi, mesi e storico conservati; nessuna modifica al Team Target manuale.
-- Prova nel browser con tre Mitarbeiter fittizi: salvataggio di 0.6, 0,8, 1.25 e riapertura dei valori. Sullo schermo TV i risultati sono 1.25 al primo posto, 0.8 al secondo, 0.6 al terzo, senza arrotondamento a interi.
-- 33 controlli core PHP, test funzionali 0.2.0 e verifiche Ed25519 superati.
-- Migrazione PHP reale 0.2.3 -> 0.2.4: tabelle, account/password, immagini, archivi, impostazioni e chiave TV conservati.
-- 34 test del servizio su Linux/WSL: installazione, backup, rollback, recupero dopo interruzione, controlli di integrità, finestre notturne e download GitHub. La modalità pubblica ignora credenziali mancanti, obsolete o non sicure; il percorso privato precedente conserva i propri controlli.
-- 31 controlli relay e origine aggiornamenti superati, incluso accesso API pubblico senza Authorization.
-- Nessuna modifica allo schema SQLite. La chiave pubblica di firma resta quella distribuita dalla 0.2.0.
+- 20 PHP podium regressions: 0.6, 0.8, 1.25, comma, zero, small values and limits;
+  invalid inputs do not overwrite data; inactive employees/months/history retained;
+  manual Team Targets unaffected.
+- Browser with three fictional employees saved/reloaded 0.6, 0,8 and 1.25.
+  TV ranked 1.25, 0.8, 0.6 without integer rounding.
+- 33 core checks, 0.2.0 feature tests and Ed25519 checks passed.
+- Real PHP 0.2.3→0.2.4 migration preserved tables, accounts/passwords, images,
+  archives, settings and TV key.
+- 34 Linux/WSL updater tests passed: installation, backup, rollback, interruption,
+  integrity, windows and GitHub downloads. Public mode ignores missing/obsolete/
+  unsafe legacy credentials; private mode retains its checks.
+- 31 relay/source checks passed, including public API access without Authorization.
+- SQLite schema and public key distributed since 0.2.0 unchanged.
 
-Il pacchetto blog conserva la compatibilità con l’updater v1. Il canale GitHub diretto richiede il servizio v3, installabile una volta con deploy/upgrade-mint.sh. Un normale aggiornamento automatico dell’app non cambia il servizio root.
-Le prove avvengono con dati sintetici e percorsi temporanei; non costituiscono una verifica del PC Mint del negozio o del cron Aruba. I risultati che una vecchia versione aveva già troncato devono essere reinseriti.
+Blog package retains v1 compatibility. Direct public GitHub requires v3, installed
+once through deploy/upgrade-mint.sh; automatic app packages do not change the root
+service. Tests use temporary/synthetic data and do not certify the store PC or Aruba
+Cron. Values truncated by previous versions must be re-entered.

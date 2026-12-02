@@ -1,39 +1,48 @@
-# Abilitare Scarica e installa ora
+# Enable Download and install now
 
-PULSE 0.2.7 include già il pulsante, ma lo mostra solo quando il servizio di aggiornamento comunica di supportarlo (v4). Gli aggiornamenti automatici dell’app mantengono il servizio root precedente. Per questo una Dashboard aggiornata può ancora richiedere questa attivazione una tantum.
+PULSE 0.2.7 already includes the button, but shows it only when the installed
+update service reports support (v4). Automatic application packages preserve
+the older root service, so an updated dashboard may still need this one-time step.
 
-## Mint collegato a GitHub: abilitare il pulsante
+## Mint using GitHub
 
-1. Scaricare **pulse-0.3.0.zip** dalla [Release GitHub v0.3.0](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.3.0). Non usare Source code.
-2. Estrarre lo ZIP sul PC Mint.
-3. Aprire nel terminale la cartella `PULSE-Dietikon-Linux-Mint-0.3.0`, quella che contiene `deploy/`.
-4. Eseguire il comando seguente e attendere che finisca senza errori:
+1. Download **pulse-0.4.1.zip** from [GitHub v0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1), not Source code.
+2. Extract it on Mint and open a terminal in `PULSE-Dietikon-Linux-Mint-0.4.1`, containing `deploy/`.
+3. Run and wait for successful completion:
 
 ```sh
 sudo python3 deploy/updater.py bootstrap --source "$PWD" --channel github
 ```
 
-Questo aggiorna il servizio e mantiene il canale GitHub. Non reinstalla la Dashboard e non sostituisce il database, gli account o le foto. Il servizio mantiene le verifiche delle firme e il backup previsto prima dell’installazione dell’applicazione.
+This upgrades the service while keeping GitHub. It does not reinstall the app
+or replace database, accounts or photos. Signature validation and mandatory
+pre-installation backups remain.
 
-5. Tornare ad **Amministrazione → Updates**, ricaricare la pagina e premere **Controlla aggiornamenti**. Attendere che il controllo termini e ricaricare: il timer del servizio legge normalmente i comandi ogni 15 secondi.
-6. Quando compare la 0.3.0 disponibile, premere **Scarica e installa ora** e confermare. Con l’interfaccia tedesca il pulsante è **Jetzt herunterladen und installieren**.
+4. Reload **Administration → Updates** and select **Check for updates**. Wait for
+   the check; the timer normally reads commands every 15 seconds.
+5. When a newer release is available, select **Download and install now** and
+   confirm. UI wording follows the chosen application language.
 
-Se compaiono errori nel terminale, conservare il messaggio e non proseguire con reinstallazioni. Se il controllo è in corso, offline o incompatibile, il pulsante resta nascosto finché quella condizione non è risolta. Durante download o installazione non è possibile avviarne un’altra.
+Keep terminal errors rather than attempting reinstallation. The button remains
+hidden while checking, offline or incompatible, and during download/installation.
 
-## Aggiornare subito anche l’applicazione dal terminale
+## Update the application immediately from the terminal
 
-Dalla stessa cartella estratta, in alternativa al bootstrap e al clic nella Dashboard:
+Alternative to bootstrap plus the dashboard button:
 
 ```sh
 sudo bash deploy/upgrade-mint.sh --channel github
 ```
 
-Aggiorna app e servizio con backup verificato e produce un rapporto in `diagnostica/`. Questa variante richiede che la versione estratta sia più recente di quella installata. Il solo bootstrap può essere usato anche quando la stessa versione dell’app è già installata.
+This updates app/service after a verified backup and writes a `diagnostica/`
+report. It requires a newer extracted application version. Bootstrap alone can
+also be used when that same app version is already installed.
 
-## Canale blog
+## Blog channel and the historical 0.2.8 package
 
-Solo se il Mint è configurato per il blog, sostituire `--channel github` con `--channel blog`. Caricare sul blog il pacchetto 0.3.0 e i relativi manifest firmati prima di effettuare il controllo.
+Only for blog-configured Mint, replace `--channel github` with `--channel blog`
+and upload the application plus signed manifests before checking.
 
-## Nota sulla 0.2.8
-
-La 0.2.8 conteneva `aggiorna-ora.sh` nella radice dello ZIP, un percorso rifiutato dai validatori dei servizi esistenti. La 0.3.0 lo esclude e usa il comando già supportato `deploy/upgrade-mint.sh`. Non modificare manualmente gli ZIP o i loro manifest firmati. Non eseguire install-mint.sh e non ripetere il setup.
+0.2.8 included root-level `aggiorna-ora.sh`, rejected by existing validators.
+Later packages exclude it and use `deploy/upgrade-mint.sh`. Never edit ZIPs or
+signed manifests manually. Do not run install-mint.sh or repeat setup.

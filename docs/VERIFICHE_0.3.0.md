@@ -1,32 +1,45 @@
-# Verifiche PULSE 0.3.0 — 3 novembre 2026
+# PULSE 0.3.0 verification — 3 November 2026
 
-## Applicazione e dati
+## Application and data
 
-Eseguite su Windows con PHP 8.3.36 e SQLite in cartelle temporanee, senza dati reali del negozio:
+Windows, PHP 8.3.36 and temporary SQLite, without store data:
 
-- Hall of Fame / due premiati / Carnevale: **53 verifiche**. Passaggio atomico con rollback simulato, foto conservate, dediche multilingue e limiti, duplicati, CSRF, modifica senza rinnovo della priorità, sette giorni attraverso il cambio di ora svizzero, rimozione distinta, archivi invariati, backup con foto e account, compatibilità dei premi precedenti e indipendenza dei mesi.
-- Core: **34 verifiche**; Team Targets decimali: **46**; Service Podium decimali: **20**.
-- Stagioni e motto: **44 verifiche**, incluso Halloween fino al 5 novembre e spegnimento dal 6.
-- Protocollo/UI aggiornamenti: **77 verifiche**, comprese firma, errori rete simulati, consenso alla versione, installazione immediata, rinvio, annullamento e avvisi solo agli amministratori.
-- Relay/fonti: **31 verifiche**. Firma Ed25519: validità, manomissione, chiave errata e firma malformata.
-- Suite features-020: domenica, storico, target manuali, preservazione account e notifiche gestite.
+- Hall/shared awards/Carnival: 53 checks. Atomic transfer/rollback, retained photos,
+  multilingual tributes/limits, duplicates, CSRF, edits without renewed priority,
+  seven days across Swiss DST, separate removal, unchanged archives, backup with
+  photos/accounts, legacy awards and independent months.
+- Core 34, decimal Team Targets 46, decimal podium 20.
+- Seasons/motto 44, including Halloween through 5 November and off from 6 November.
+- Update protocol/UI 77: signatures, simulated network errors, version consent,
+  immediate install, postponement, cancellation and admin-only notices.
+- Relay/source 31; Ed25519 valid/tampered/wrong-key/malformed checks.
+- features-020: Sunday/history/manual targets/account preservation/managed notices.
 
-Node: selezione casuale e ciclo completo della Hall, più nuovi membri in alternanza, scadenza esatta della priorità, modifiche/rimozioni e premi singoli/doppi. Ciclo decorazioni per tutte e quattro le stagioni: 160 rotte distinte, quattro lati d’ingresso, pause, effetti spenti, movimento ridotto, polling senza accumulo, fine stagione e pulizia.
+Node checks covered complete Hall random cycles, alternating newcomers, exact
+priority expiry, edits/removal and single/dual awards. Four-season decoration
+tests covered 160 distinct routes, all four entry sides, pause, disabled effects,
+reduced motion, bounded polling, expiry and cleanup.
 
-## Verifiche nel browser
+## Browser checks
 
-Anteprima isolata 16:9 (canvas logico 1920×1080), immagini sintetiche verticali/orizzontali:
+Isolated 16:9 preview, logical 1920×1080 canvas and synthetic portrait/landscape images:
 
-- Premio doppio, card e ritratto Hall con dedica.
-- Raccolta di 13 persone: paginazione di sei card; nomi di 100 caratteri e dedica di quasi 500 senza tagli nelle viste verificate.
-- Flusso amministrativo Rimuovi → Hall of Fame con salvataggio di una dedica; impostazioni con entrambi i moduli e date locali di Carnevale.
-- Natale, Pasqua e Carnevale con date simulate nel solo router di test: rispettivamente 1/4/3 elementi volanti e 18/10/24 particelle; foto intere e testo leggibile.
-- Controllo delle dimensioni effettive del testo e degli errori JavaScript dopo le correzioni. Simulatore, account e immagini di test esclusi dal pacchetto.
+- Dual award, Hall cards and individual portrait/tribute.
+- 13 members, six-card pagination, 100-character names and almost 500-character
+  tributes without clipping in inspected views.
+- Remove → Hall of Fame flow with saved tribute; both modules/local Carnival dates in Settings.
+- Christmas/Easter/Carnival simulated only in the test router: 1/4/3 flying
+  elements and 18/10/24 particles respectively; full photos/readable text.
+- Actual text sizes and JS errors checked after fixes. Simulator/accounts/test
+  images excluded from the package.
 
-## Pacchetto e aggiornatori
+## Packaging and limits
 
-Il pacchetto di verifica è accettato dalle funzioni di estrazione dei servizi distribuiti con 0.2.4, 0.2.7 e dalla versione corrente. Gli stessi tre validatori respingono una copia con file inatteso nella radice e una con checksum alterato. Il builder ripete il controllo sul pacchetto finale. La chiave pubblica di firma e lo schema SQLite restano invariati.
+Current, 0.2.4 and 0.2.7 extraction validators accepted the review package and
+rejected unexpected root files/tampered checksums. The builder repeats validation
+on final packages. SQLite schema/public signing key unchanged.
 
-## Limiti
-
-Il servizio root/systemd non è stato eseguito su un vero Mint in questa sessione. La suite Python Linux richiede `fcntl`, non disponibile su Windows, quindi non viene dichiarata superata qui. La compatibilità degli ZIP viene verificata separatamente caricando solo le funzioni sicure di estrazione dei servizi precedenti. La fluidità sul PC Mint/Pi 3 e la versione realmente installata vanno controllate sul dispositivo. Nessuna connessione ai dati di produzione.
+No physical Mint root/systemd run. Linux Python tests need fcntl, unavailable
+on Windows, so they were not claimed as passing here. ZIP checks load only safe
+extraction functions. Check actual installed version and device performance on
+the store Mint/Pi 3. No production-data connection.

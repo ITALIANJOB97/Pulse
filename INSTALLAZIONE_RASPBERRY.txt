@@ -1,136 +1,111 @@
-PULSE 0.4.0 — RASPBERRY PI / NUOVE FILIALI
-25 novembre 2026 — anteprima Raspberry da collaudare prima della spedizione.
+PULSE — RASPBERRY PI / NEW BRANCH DEVICES
+Initial 0.4.0 preview installer; application update 0.4.1 is available.
+Test the physical device before shipping it to a store.
 
-SISTEMA E COMPONENTI
-Raspberry Pi 3B+ (o superiore), Raspberry Pi OS 64-bit con Desktop,
-Debian 13 Trixie. Non usare la versione 32-bit, Lite o Bookworm.
-Sistema ufficiale: https://www.raspberrypi.com/software/operating-systems/
-Usare Raspberry Pi Imager, un alimentatore adatto e una microSD affidabile
-(consigliati almeno 32 GB). TV orizzontale 1920x1080, rete Ethernet/DHCP.
-Il Pi 3B+ ha 1 GB di RAM: PHP usa un solo worker, ma la fluidità di Chromium,
-immagini ed effetti va provata sull'hardware. Nelle impostazioni PULSE si
-possono disattivare animazioni celebrative e decorazioni stagionali.
+SYSTEM AND COMPONENTS
+Raspberry Pi 3B+ or later, Raspberry Pi OS Desktop 64-bit, Debian 13 Trixie.
+Do not use 32-bit, Lite or Bookworm.
+Official OS: https://www.raspberrypi.com/software/operating-systems/
+Use Raspberry Pi Imager, a suitable power supply and reliable microSD (32 GB
+or larger recommended). Landscape 1920x1080 TV and Ethernet/DHCP. Pi 3B+ has
+1 GB RAM: PHP uses one worker, but Chromium/image/effect performance needs
+hardware testing. Celebratory and seasonal animations can be disabled in Settings.
 
-PREPARAZIONE A DIETIKON — RIPETERE SU CIASCUN RASPBERRY
-Procedura automatica da terminale: vedere docs/INSTALLAZIONE_ONLINE_RASPBERRY.md.
-Il file install-pulse-raspberry.py scarica il pacchetto esatto, verifica SHA256,
-installa il server e configura desktop automatico + PULSE TV. La pubblicazione
-GitHub del candidato Raspberry è separata dalla release stabile per Mint.
-La procedura manuale qui sotto rimane disponibile anche con pacchetto su USB.
+PREPARATION AT DIETIKON — REPEAT FOR EACH RASPBERRY
+Automatic terminal procedure: docs/INSTALLAZIONE_ONLINE_RASPBERRY.md.
+install-pulse-raspberry.py downloads the pinned package, verifies SHA256,
+installs the server and configures desktop autologin and PULSE TV. The initial
+preview is separate from the stable update channel. Manual USB procedure:
 
-1. Installare Raspberry Pi OS Desktop 64-bit Trixie e avviarlo normalmente.
-   Creare un utente Linux locale. Impostare hostname diversi, ad esempio
-   pulse-filiale-1 e pulse-filiale-2. Lasciare la rete su DHCP: l'IP cambierà.
-   In Raspberry Pi Configuration / Control Centre attivare Desktop Autologin
-   e disattivare Screen Blanking; impostare risoluzione 1920x1080.
-   Si può aprire anche sudo raspi-config per configurare queste opzioni.
-2. Collegare Internet per installare i componenti. Estrarre COMPLETAMENTE
-   PULSE-Raspberry-Review.zip (candidato locale 0.4.0 aggiornato il 25 novembre).
-   Aprire il terminale nella cartella estratta
-   che contiene VERSION e deploy. Eseguire:
+1. Install and boot Raspberry Pi OS Desktop 64-bit Trixie. Create a local Linux
+   user and distinct hostnames, e.g. pulse-branch-1 and pulse-branch-2. Keep DHCP;
+   addresses will change. In Raspberry Pi Configuration / Control Centre enable
+   Desktop Autologin, disable Screen Blanking and select 1920x1080. These options
+   are also available through sudo raspi-config.
+2. Connect to the Internet and fully extract the Raspberry package. Open a
+   terminal in the directory containing VERSION and deploy/:
+       sudo bash deploy/install-raspberry.sh --branch-setup
+   It validates OS/architecture and installs Nginx, PHP 8.4 FPM/CLI, SQLite, GD,
+   Intl, Mbstring, Curl, Zip, XML, OPcache, Chromium, rsync and system tools from
+   repositories. It configures server, backups and updater and writes a .txt
+   report in diagnostica/, including failures. It refuses existing PULSE devices;
+   never delete /var/lib/pulse to force installation.
+3. As the desktop user, WITHOUT sudo:
+       pulse-enable-kiosk
+       pulse-kiosk
+   TV shows ONE local-network address with port 8080, using the primary connection.
+   Without a usable route it prefers Ethernet IPv4, then Wi-Fi. VPN addresses
+   are excluded. Reboot to verify automatic startup. While disconnected, TV
+   shows a waiting message; the address refreshes every 10 seconds.
+4. Leave PULSE unconfigured for handover: do NOT create the store administrator
+   at Dietikon. Shut down through the OS before unplugging. Install devices
+   separately; do not clone a card containing another store's users or data.
 
-     sudo bash deploy/install-raspberry.sh --branch-setup
+STORE MANAGER STEPS
+1. Connect Ethernet, HDMI and power; switch on the TV and Raspberry.
+2. Read the TV address, e.g. http://10.20.30.40:8080.
+3. Open THAT address from a PC on the internal network, not 127.0.0.1.
+4. Enter store name, language and administrator name/email/password.
+   No installation code is needed in the explicitly prepared mode above.
+5. After saving, TV automatically switches to the dashboard.
 
-   L'installer controlla sistema/architettura, installa Nginx, PHP 8.4 FPM/CLI,
-   SQLite, GD, Intl, Mbstring, Curl, Zip, XML, OPcache, Chromium, rsync e
-   strumenti di sistema dai repository. Configura server, backup e updater.
-   Crea un rapporto .txt in diagnostica/, anche in caso di errore.
-   NON eseguirlo su un dispositivo con PULSE già installato: si ferma senza
-   cancellare dati. Non eliminare /var/lib/pulse per forzare l'installazione.
-3. Nel terminale dell'utente desktop, SENZA sudo:
+The port remains 8080. Corporate VLAN/firewall rules must allow the PC to reach
+the Raspberry; IT may need to permit internal TCP 8080. Internet is needed for
+updates, but local dashboard content remains available offline.
 
-     pulse-enable-kiosk
-     pulse-kiosk
+OPTIONAL AUTOMATIC LAN PRIORITY
+See docs/RASPBERRY_LAN_WIFI.md. Once LAN has valid IPv4, the helper turns Wi-Fi
+off; when the cable is removed, it restores Wi-Fi only if it disabled it.
+The rule survives reboot and can be installed separately without touching data.
 
-   La TV mostra UN SOLO indirizzo della rete locale con la porta 8080.
-   Usa la connessione principale; senza una rotta disponibile preferisce
-   IPv4 su Ethernet, poi Wi-Fi. Gli indirizzi VPN non vengono proposti.
-   Riavviare per verificare che
-   appaia automaticamente anche dopo un'accensione. Se la rete è scollegata
-   compare un messaggio di attesa; l'indirizzo si aggiorna ogni 10 secondi.
-4. Per la consegna lasciare PULSE non configurato: NON creare l'amministratore
-   del negozio a Dietikon. Spegnere dal menu di sistema prima di scollegare.
-   Installare separatamente i due dispositivi; non clonare una scheda già
-   configurata con utenti, credenziali o dati di un'altra filiale.
+SETUP WITHOUT A CODE — EXPLICIT OPT-IN
+--branch-setup is for the two newly prepared devices. Until first setup, anyone
+who can directly reach the device on the private LAN can create its first admin.
+The path closes after setup and is never enabled by an ordinary update. Requests
+must use the local IP, not a hostname or reverse proxy. Without this flag, the
+normal installation code remains required.
+Cancel preparation before setup:
+    sudo -u www-data env PULSE_STORAGE=/var/lib/pulse /usr/bin/php8.4 /opt/pulse/current/bin/console.php cancel-branch
+Recover the normal code before setup:
+    sudo -u www-data env PULSE_STORAGE=/var/lib/pulse /usr/bin/php8.4 /opt/pulse/current/bin/console.php setup-token
 
-COSA DEVE FARE LO STORE MANAGER
-1. Collegare Ethernet, HDMI e alimentazione; accendere TV e Raspberry.
-2. Leggere l'indirizzo sulla TV, ad esempio http://10.20.30.40:8080.
-3. Da un PC della rete interna aprire QUELL'indirizzo (non 127.0.0.1).
-4. Inserire nome della filiale, lingua, nome/email/password dell'amministratore.
-   Non serve il codice di installazione nella modalità predisposta sopra.
-5. Dopo il salvataggio la TV passa automaticamente alla Dashboard.
+UPDATES AND BACKUPS
+Raspberry checks public GitHub / ITALIANJOB97/Pulse without credentials. It uses
+stable-raspberry.json, its signature and pulse-raspberry-VERSION.zip, not the Mint
+package or legacy blog feed. Release 0.4.1 includes both signed platform packages.
+Building a ZIP locally does not publish a release.
 
-La porta è sempre 8080. Il PC e il Raspberry devono potersi raggiungere:
-una rete aziendale con VLAN/firewall può richiedere l'abilitazione interna
-TCP 8080 da parte dell'IT. Internet serve per scaricare gli aggiornamenti;
-la Dashboard continua a mostrare i dati locali anche senza Internet.
+Network checks run every six hours; administrator commands are checked every
+15 seconds. Installation uses the configured night window or Download and
+install now. A verified backup precedes migration and health checks; failures
+restore previous code and data. The privileged service is separate and is not
+silently replaced by an automatic package.
+For a manual update, from the NEW extracted package:
+    sudo bash deploy/upgrade-raspberry.sh
+A higher version and completed setup are required.
 
-PRIORITA AUTOMATICA ALLA LAN (OPZIONALE)
-Vedere docs/RASPBERRY_LAN_WIFI.md per il comando da terminale. Quando la LAN
-ha un IPv4 valido spegne il Wi-Fi; togliendo il cavo lo riaccende solo se era
-stato spento dall'automatismo. La regola rimane attiva dopo il riavvio.
-Si aggiunge anche a PULSE già installato, senza modificare dati o foto.
+Daily/weekly backups: /var/lib/pulse/backups
+Protected pre-update backups: /var/lib/pulse-updater/backups
+Data/photos/settings: /var/lib/pulse; code: /opt/pulse/current
+Each branch has independent administrators and database.
 
-PRIMO ACCESSO SENZA CODICE — ATTIVAZIONE ESPLICITA
---branch-setup è riservato ai due nuovi dispositivi predisposti. Fino al
-primo setup qualsiasi persona che li raggiunga direttamente sulla rete
-privata può creare il primo amministratore. Completato il setup, l'accesso
-si chiude automaticamente. La funzione non è attivata dagli aggiornamenti.
-La richiesta deve usare l'IP locale, non un hostname o reverse proxy.
-Senza --branch-setup rimane il codice della normale installazione.
-Per annullare la predisposizione prima del setup:
+DIAGNOSTICS AND MAINTENANCE
+As the desktop user, stop TV: pulse-kiosk --stop
+Restart: pulse-kiosk
+Disable autostart: pulse-enable-kiosk --disable
+Create a USB report from the extracted package:
+    sudo bash deploy/diagnose-raspberry.sh
+Find it in diagnostica/. Do not send databases or passwords.
+Quick checks:
+    systemctl is-active nginx php8.4-fpm
+    systemctl status pulse-updates.timer --no-pager
+    curl -I http://127.0.0.1:8080/welcome
+    sudo cat /opt/pulse/current/VERSION
+Never format/reinstall a configured device without a complete verified backup
+of /var/lib/pulse and configuration components.
 
-  sudo -u www-data env PULSE_STORAGE=/var/lib/pulse /usr/bin/php8.4 /opt/pulse/current/bin/console.php cancel-branch
-
-Per recuperare il normale codice (solo prima del setup):
-
-  sudo -u www-data env PULSE_STORAGE=/var/lib/pulse /usr/bin/php8.4 /opt/pulse/current/bin/console.php setup-token
-
-AGGIORNAMENTI E BACKUP
-Il Raspberry controlla GitHub / ITALIANJOB97/Pulse senza credenziali.
-Usa stable-raspberry.json + firma e pulse-raspberry-VERSION.zip.
-Non usa il pacchetto Mint né il vecchio feed del blog. Ogni release futura
-va pubblicata con entrambi i pacchetti firmati; il builder e il publisher
-sono stati aggiornati per farlo. Questo ZIP locale non pubblica una release.
-Controllo rete ogni 6 ore; richieste amministratore verificate ogni 15 secondi.
-Installazione nella finestra notturna configurata o con Scarica e installa ora.
-Prima dell'aggiornamento: backup verificato, poi migrazione, controllo salute;
-se fallisce, ripristino della versione e dei dati precedenti.
-Il servizio privilegiato è separato dal codice e non viene sostituito
-silenziosamente da un pacchetto automatico.
-Per un futuro aggiornamento manuale, dalla NUOVA cartella estratta:
-
-  sudo bash deploy/upgrade-raspberry.sh
-
-Richiede una versione superiore e un setup già completato.
-Backup giornalieri/settimanali: /var/lib/pulse/backups.
-Backup protetti pre-aggiornamento: /var/lib/pulse-updater/backups.
-Dati, foto e impostazioni: /var/lib/pulse; codice: /opt/pulse/current.
-Ogni filiale ha database e amministratori indipendenti.
-
-DIAGNOSI E MANUTENZIONE
-Per uscire temporaneamente dalla TV, dal terminale dell'utente desktop:
-  pulse-kiosk --stop
-Per riavviarla:
-  pulse-kiosk
-Per disabilitare l'avvio automatico:
-  pulse-enable-kiosk --disable
-
-Per creare un file da copiare sulla USB, dalla cartella estratta:
-  sudo bash deploy/diagnose-raspberry.sh
-Il file è in diagnostica/. Non inviare database o password.
-Controlli rapidi:
-  systemctl is-active nginx php8.4-fpm
-  systemctl status pulse-updates.timer --no-pager
-  curl -I http://127.0.0.1:8080/welcome
-  sudo cat /opt/pulse/current/VERSION
-Non formattare/reinstallare un dispositivo configurato senza un backup
-completo verificato di /var/lib/pulse e dei componenti di configurazione.
-
-COLLAUDO PRIMA DELLA SPEDIZIONE
-Verificare su un dispositivo di prova: installazione reale, riavvio, IP TV,
-setup da un secondo PC, rotazione Full HD per almeno 30 minuti, immagini,
-animazioni natalizie, upload, backup/ripristino e aggiornamento firmato.
-Le prove automatiche su workstation non certificano prestazioni ARM/1 GB,
-accelerazione video, monitor, rete aziendale o sessione grafica Raspberry.
+ACCEPTANCE BEFORE SHIPPING
+On a test device, check actual installation, reboot, TV IP, setup from another
+PC, Full HD rotation for at least 30 minutes, images, Christmas effects, uploads,
+backup/restore and signed updates. Workstation tests do not certify ARM/1 GB
+performance, video acceleration, monitor, corporate network or desktop session.

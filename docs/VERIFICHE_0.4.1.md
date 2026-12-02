@@ -1,76 +1,63 @@
-# Verifiche PULSE 0.4.1 — 2 dicembre 2026
+# PULSE 0.4.1 verification — 2 December 2026
 
-Aggiornamento applicativo: mostrare la data originale della Hall of Fame sulle
-card TV, nelle Storie e nell’amministrazione, senza modificare lo storico.
-Pacchetti distinti Mint e Raspberry; stessa chiave pubblica di fiducia.
-Nessuna migrazione SQLite o sostituzione automatica del servizio root.
+Display original Hall of Fame dates on TV cards, stories and administration
+without changing history. Separate Mint/Raspberry packages, same trusted public
+key, no SQLite migration or automatic root-service replacement.
 
-## Prove eseguite sul codice di rilascio
+## Release-source checks
 
-- Tutte le 13 suite PHP applicative superate con PHP 8.3.36: core, onboarding,
-  funzioni 0.2.0, decimali podio/target, Hall, countdown temporanei e personalizzati,
-  stagioni, protocollo, relay, firme e ripristino.
-- 65 controlli Hall: data originale, giorno svizzero, ora legale, dati mancanti,
-  modifica senza cambio della data, priorità dei nuovi membri e foto nei backup.
-- JavaScript persone superato con fuso del processo Pacific/Honolulu; suite
-  stagioni e countdown superate. Sintassi screen.js e publisher Python verificata.
-- Flusso HTTP di onboarding superato: protezione normale, preparazione esplicita,
-  primo admin, rifiuto CSRF/origine/proxy e chiusura definitiva del setup.
-- Ubuntu WSL: 41 test updater, 27 protocollo, 7 diagnostica, 16 bootstrap Raspberry,
-  17 LAN/Wi-Fi e suite chiosco superati. Backup/ripristino usano SQLite e file
-  temporanei reali; systemd, browser e collegamenti di rete sono simulati.
-- Publisher reale in fixture isolata: firme Ed25519 e pacchetti separati.
-  Il collaudo usa una chiave temporanea e non accede alla chiave di produzione.
-- Migrazione applicativa reale da 0.3.3 e 0.4.0 con PHP: tabelle, account/password,
-  immagini, archivi, impostazioni e chiave TV conservati.
-- Pacchetti accettati dai validatori originali degli updater Mint 0.3.3 e
-  Raspberry 0.4.0; archivi alterati e percorsi inattesi rifiutati.
+- All 13 PHP suites passed on 8.3.36: core, onboarding, 0.2.0 features, podium/target
+  decimals, Hall, built-in/custom countdowns, seasons, protocol, relay, signatures and restore.
+- 65 Hall checks: original dates, Swiss day/DST, missing data, immutable date after
+  edits, newcomer priority and backed-up photos.
+- People JS passed with Pacific/Honolulu process timezone; seasons/countdowns
+  passed; screen.js and Python publisher syntax checked.
+- HTTP onboarding passed: normal protection, explicit preparation, first admin,
+  CSRF/Origin/proxy rejection and permanent setup closure.
+- Ubuntu WSL: 41 updater, 27 protocol, seven diagnostics, 16 Raspberry bootstrap,
+  17 LAN/Wi-Fi tests and kiosk suite passed. Real temporary SQLite/media backups;
+  simulated systemd, browser and network.
+- Real publisher in isolated fixture: separate Ed25519 packages using a temporary
+  key, without access to the production key.
+- Real PHP migrations from 0.3.3 and 0.4.0 preserved tables, accounts/passwords,
+  images, archives, settings and TV key.
+- Original Mint 0.3.3/Pi 0.4.0 validators accepted packages; altered archives and
+  unexpected paths were rejected.
 
-La verifica visiva della funzione del 1 dicembre resta valida: Full HD con sei
-card, Storie, etichette EN/DE/FR e amministrazione a 390 px, senza tagli.
-La preparazione del rilascio non modifica il rendering verificato.
-Un controllo aggiuntivo non necessario alla modifica, `targets-decimals.cjs`,
-non è partito perché Playwright non è installato nel checkout; i 46 controlli
-PHP sui decimali sono superati. Non viene dichiarato come test browser eseguito.
+1 December visual checks remain applicable: six Full HD cards, stories, EN/DE/FR
+labels and 390 px administration without clipping. Release preparation did not
+change rendering. Extra targets-decimals.cjs did not start because Playwright was
+absent; its 46 PHP checks passed. It is not claimed as an executed browser test.
 
-## Controlli degli artefatti e pubblicazione
+## Artifacts and publication
 
-Il builder controlla CRC, inventario e checksum di ogni file e rifiuta dati
-locali, chiavi private e percorsi inattesi. Il publisher verifica firme,
-piattaforme, versioni, dimensioni e SHA256; carica prima una bozza e la rende
-visibile agli updater solo dopo la verifica degli allegati. Non sovrascrive
-release esistenti. La verifica dei download pubblici viene conservata con
-gli artefatti locali in `dist/GitHub/v0.4.1/verification-public.json`.
+Builder checks CRC/inventory/file hashes and excludes local data/private keys/
+unexpected paths. Publisher validates signatures/platforms/versions/sizes/SHA256,
+uploads a draft and exposes it only after checking all assets. Existing releases
+are never overwritten. Public-download evidence:
+`dist/GitHub/v0.4.1/verification-public.json`.
 
-## Esito della pubblicazione
+Published on 2 December as [stable v0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1)
+from `02c1ff820a2a041abf409b2d2a407a84d49cdf5e`, selected as latest. Verified all
+14 anonymous downloads, four signatures against the deployed key and both app ZIP CRCs.
 
-Pubblicata il 2 dicembre come [release stabile v0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1),
-dal commit `02c1ff820a2a041abf409b2d2a407a84d49cdf5e`. Il canale latest punta
-alla 0.4.1. Verificati tutti i 14 download anonimi, le quattro firme con la
-chiave già distribuita e il CRC di entrambi gli ZIP applicativi.
-
-| Pacchetto | Byte | SHA256 |
+| Package | Bytes | SHA256 |
 |---|---:|---|
 | pulse-0.4.1.zip | 19075139 | `216ad84342944d922a6fc43c7cb22d528fa048d15d391314824367793541db6f` |
 | pulse-raspberry-0.4.1.zip | 19071975 | `c13118da4347c263f6dcf1b9c99af1bb7bc6a73319450025641da6b73bc62e8c` |
 
-Il primo comando di pubblicazione si è fermato dopo il caricamento in bozza:
-GitHub non esponeva ancora il tag tramite l’endpoint `/releases/tags`.
-La pubblicazione è stata completata usando l’ID della stessa bozza, dopo nuova
-verifica del commit, dei 14 digest lato GitHub e delle quattro firme. Nessun
-allegato è stato sostituito. Il publisher per i rilasci successivi cerca la bozza
-nell’elenco delle release; due test di regressione verificano il caso senza tag
-e il blocco in caso di risultato assente/ambiguo. Questa correzione dello
-strumento di sviluppo e il presente esito sono successivi al tag 0.4.1;
-gli archivi pubblicati restano immutati.
+The initial publisher stopped after draft upload because GitHub did not yet expose
+its tag through /releases/tags. The same draft was published by ID after rechecking
+commit, all 14 GitHub digests and four signatures. No assets were replaced. The
+future publisher now finds drafts through the release list; two regressions cover
+tagless drafts and missing/ambiguous results. This workstation fix and outcome
+record were committed after v0.4.1; published archives remain unchanged.
 
-## Limiti
+## Limits
 
-L’aggiornamento è destinato alle applicazioni già installate. Il collaudo fisico
-dell’installer Raspberry (apt, PHP 8.4 ARM64, desktop, reboot e prestazioni su
-Pi 3B+) non è stato eseguito dall’agente. Il bootstrap iniziale resta fissato
-all’anteprima 0.4.0. La release non attiva il comando opzionale LAN/Wi-Fi, non
-riapre il setup dei server esistenti e non contiene il personaggio Luigi.
-
-Non è stato eseguito un aggiornamento sui server delle filiali; l’esito sul
-dispositivo va verificato in Amministrazione → Updates dopo l’installazione.
+This updates already installed applications. The agent did not test physical
+Raspberry apt installation, PHP 8.4 ARM64, desktop, reboot or Pi 3B+ performance.
+The initial bootstrap remains pinned to preview 0.4.0. This update does not
+activate the optional LAN/Wi-Fi helper, reopen setup or include the Luigi character.
+No branch-server update was performed by the agent; verify each device's installed
+version in Administration → Updates.

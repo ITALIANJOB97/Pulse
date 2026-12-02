@@ -1,11 +1,20 @@
-# Verifiche PULSE 0.2.9 — 2 novembre 2026
+# PULSE 0.2.9 verification — 2 November 2026
 
-La 0.2.8 aggiungeva aggiorna-ora.sh nella radice dello ZIP; il validatore dell’updater ammette solo un insieme preciso di file nella radice e rifiuta quel file prima di installare l’app. La 0.2.9 elimina questa voce dal pacchetto e usa deploy/upgrade-mint.sh. Il validatore privilegiato e i percorsi ammessi restano invariati.
+0.2.8 added root-level aggiorna-ora.sh, rejected before installation by the
+updater's exact root-file allowlist. 0.2.9 removes it and uses
+deploy/upgrade-mint.sh. Privileged validator/allowed paths remain unchanged.
 
-Il builder carica soltanto le funzioni di estrazione e validazione dei pacchetti (tramite AST), senza eseguire il servizio Linux, e rifiuta lo ZIP prima di assegnargli il nome finale se la verifica fallisce. Il test package-compatibility.py verifica accettazione del pacchetto, rifiuto di un launcher imprevisto e rifiuto di un checksum alterato. Può usare anche il codice dei servizi delle release precedenti.
+The builder loads only extraction/validation functions through AST, without
+executing the Linux service, and rejects an invalid ZIP before assigning its
+final filename. package-compatibility.py checks acceptance and rejection of
+unexpected root launchers/tampered checksums, including with older updater code.
 
-La guida documenta il bootstrap una tantum del servizio v4 mantenendo GitHub: è distinto dall’aggiornamento dell’app e permette alla pagina Updates già presente nella 0.2.7 di mostrare il pulsante per una nuova versione. Non vengono concessi privilegi root alla pagina PHP e non sono cambiate le condizioni di disponibilità durante controlli, errori o installazioni.
+The guide documents one-time v4 bootstrap while retaining GitHub, separate from
+the application update. This enables the existing 0.2.7 Updates button when a
+new release is available. PHP gains no root privileges; checking/error/busy
+availability rules are unchanged.
 
-Verifiche di release: validatore corrente e validatori estratti dai tag v0.2.4 e v0.2.7; riproduzione del rifiuto della 0.2.8; regressione pacchetto e checksum; suite PHP Team Targets e protocollo aggiornamenti; firme Ed25519 e hash dei file distribuiti.
-
-Limiti: prove di pacchetto e applicazione su Windows con dati temporanei. Nessuna esecuzione dei servizi systemd o installazione sul PC Mint reale in questa sessione. L’attivazione sul Mint deve essere eseguita dall’operatore e verificata nella pagina Updates.
+Release checks: current and v0.2.4/v0.2.7 validators; reproduced 0.2.8 rejection;
+package/hash regressions; PHP Team Targets/update protocol; Ed25519 and file hashes.
+Tests ran on Windows with temporary data, without systemd or physical Mint
+installation. The operator must activate the service and verify Updates on Mint.

@@ -1,14 +1,22 @@
-# PULSE 0.2.3 — verifica del canale blog e del relay
+# PULSE 0.2.3 — blog channel and relay verification
 
-- Updater originali estratti dai pacchetti 0.2.0 e 0.2.1: accettano l’intero ZIP candidato 0.2.3 con i propri controlli di percorsi, permessi e CONTENTS.sha256. Installazione in ambiente Linux temporaneo con backup verificato e dati fittizi conservati. PHP e systemd sono simulati in questo test; non modifica il PC del negozio.
-- Migrazione PHP reale dalla 0.2.0: tabelle di contenuto, utenti/password, media, archivi, impostazioni e chiave TV conservati.
-- 33 controlli core PHP e test delle funzionalità: domenica, valori Service/Ticket manuali, valori vuoti/zero, storico e notifiche superati.
-- 30 controlli relay e fonte aggiornamenti: firma alterata, hash/size errati, compatibilità, scadenza, downgrade, immutabilità della versione, repository/tag, duplicati, host non consentiti, assenza del token sugli header CDN, ripristino di una pubblicazione interrotta, indicazione blog/GitHub in base al servizio installato.
-- Sintassi PHP verificata; credito presente una volta su tutte le 22 pagine guida. Anteprima browser di TV, accesso e amministrazione: firma in basso a destra senza sovrapposizione ai contenuti.
-- La chiave pubblica coincide con quella distribuita nella 0.2.0. Nessuna modifica allo schema SQLite.
+- Original 0.2.0/0.2.1 updaters accepted the complete 0.2.3 candidate ZIP through
+  their path/permission/CONTENTS.sha256 checks. Temporary Linux installation
+  preserved fictional data and a verified backup; PHP/systemd were simulated.
+- Real PHP migration from 0.2.0 preserved content, users/passwords, media,
+  archives, settings and TV key.
+- 33 core checks and Sunday/manual Service/Ticket/blank/zero/history/notice tests passed.
+- 30 relay/source checks: altered signatures, wrong hash/size, compatibility,
+  expiry, downgrade, immutable versions, repo/tag, duplicate assets, forbidden hosts,
+  no CDN token, interrupted publication recovery and actual configured source display.
+- PHP syntax and one credit on each of 22 guide pages verified. TV/login/admin
+  preview showed the bottom-right credit without overlap.
+- Public key matches 0.2.0; SQLite schema unchanged.
 
-Il relay richiede una configurazione sul hosting. Non è ancora stato provato sul piano Aruba dell’utente né con una release privata reale: al momento della preparazione non è disponibile una credenziale GitHub valida sul computer di sviluppo. L’app aggiornata via blog mantiene il servizio v1; non dichiara di avere migrato automaticamente il servizio root a v2.
+At preparation time the relay had not been tested on the user's Aruba plan or
+with a real private release because no valid developer GitHub credential was
+available. Blog app updates retained v1, without claiming automatic root-service migration.
 
-Per una verifica riproducibile del pacchetto finale:
-`sudo python3 tests/legacy-release.py OLD_APP.zip NEW_APP.zip blog-stable.json`
-La firma dei manifest si verifica con `deploy/verify-release.php` e `deploy/release-public.key`.
+Reproduce final-package checks:
+`sudo python3 tests/legacy-release.py OLD_APP.zip NEW_APP.zip blog-stable.json`.
+Check signatures with `deploy/verify-release.php` and `deploy/release-public.key`.

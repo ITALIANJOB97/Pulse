@@ -1,128 +1,135 @@
-# PULSE 0.2.0 — proposta di evoluzione
-Data: 17 ottobre 2026
-Stato: progetto da implementare. Questo documento non attiva aggiornamenti e non modifica la versione installata.
+# PULSE 0.2.0 — original development proposal
 
-## Situazione verificata
+17 October 2026. **Historical proposal**, not a current deployment checklist.
+At the time this work was not implemented. This document does not enable updates
+or change installed versions. See the current update/deployment guides for operation.
 
-- Il PC è Linux Mint 22.3 amd64 con PHP 8.3 e rimane acceso di notte.
-- Sul PC del negozio risulta installata PULSE 0.1.1. La sorgente di lavoro è 0.1.2.
-- La base attuale controlla un manifest HTTPS ogni ora e mostra note/avvisi. Non installa pacchetti.
-- Il codice è già organizzato in /opt/pulse/releases/VERSION, con current e dati separati in /var/lib/pulse.
-- Le foto del premio e del podio usano object-fit: cover; il team è suddiviso in gruppi di otto; la didascalia galleria ha posizione assoluta.
-- Il dominio senza www reindirizza a www.luigipranzo.com.
-- Il 17 ottobre 2026 la richiesta alla directory /myfile/Pulse/ su www ha restituito HTTP 404. Questo non dimostra da solo che una directory fisica non esista: i singoli file andranno verificati dopo il caricamento.
+## Verified starting point
 
-## Aggiornamenti dal blog
+- Linux Mint 22.3 amd64, PHP 8.3, left on overnight; store PULSE 0.1.1 and working source 0.1.2.
+- Hourly HTTPS manifest checks/notes, but no package installation.
+- Code under /opt/pulse/releases/VERSION, current symlink, separate /var/lib/pulse data.
+- Award/podium photos used object-fit: cover; team pages held groups of eight;
+  gallery captions were absolutely positioned.
+- The non-www domain redirected to www.luigipranzo.com.
+- On 17 October, /myfile/Pulse/ on www returned 404. A directory URL alone did
+  not prove the physical directory absent; uploaded files needed individual checks.
 
-Il blog distribuisce file statici via HTTPS. Un servizio locale su Mint controlla, verifica e installa. Non servono accessi in ingresso al PC aziendale.
+## Proposed blog updates
 
-Origine proposta:
+Static HTTPS distribution with a local Mint service to check, verify and install.
+No inbound connection to the corporate PC is required. Proposed base:
 https://www.luigipranzo.com/myfile/Pulse/
 
-Struttura proposta:
-~~~text
+```text
 Pulse/
   stable.json
   stable.json.sig
   releases/
     0.2.1/
       pulse-0.2.1.zip
-~~~
+```
 
-Il manifest contiene almeno: identificativo applicazione, schema del manifest, canale stable, versione, data di pubblicazione, scadenza del manifest, versione minima di partenza, versione minima del servizio updater, requisiti PHP e piattaforma, URL ZIP, dimensione, SHA-256, schema database atteso, note EN/DE/FR.
+Manifest fields: application ID, manifest schema, stable channel, version,
+publication/expiry, minimum starting/updater versions, PHP/platform requirements,
+ZIP URL/size/SHA-256, database schema and EN/DE/FR notes. Packages contain only
+code/assets/versioned migrations, excluding databases, employee images, local
+configuration, credentials, backups and sessions. Private signing key stays on
+the release workstation; public key is installed once in a root-owned Mint file.
 
-Il pacchetto contiene solo codice, risorse e migrazioni versionate. Non contiene database, immagini dei dipendenti, configurazioni locali, credenziali, backup o sessioni. La chiave privata di firma resta sul computer che prepara le release, fuori dal blog e dai pacchetti. La chiave pubblica viene installata una volta sul PC Mint, in un file di proprietà root.
+Ed25519 signs the exact manifest, binding URL/version/requirements/package hash.
+The updater checks the signature before trusting a release; checksum alone does
+not authenticate the publisher. Publishing sequence:
 
-Firma proposta: Ed25519 sul manifest esatto; il manifest firmato vincola URL, versione, requisiti e SHA-256 dello ZIP. Il servizio verifica la firma con una chiave pubblica locale prima di considerare attendibile una release. Il solo checksum non autentica il produttore.
+1. Test release, generate ZIP/hash/manifest and sign locally.
+2. Upload the immutable ZIP; verify HTTPS download, size and hash.
+3. Upload manifest/signature last. Mismatches during the two uploads must fail
+   safely and retry without activating code.
+4. Avoid long manifest/signature caching; versioned ZIPs may be cached.
+5. Never replace a package under the same version; publish a higher version.
 
-Pubblicazione:
-1. Preparare e testare la release, generare ZIP, checksum e manifest.
-2. Firmare con la chiave privata locale.
-3. Caricare prima lo ZIP immutabile.
-4. Verificare via HTTPS download, dimensione e hash.
-5. Pubblicare manifest e firma per ultimi. Se un controllo cade fra i due caricamenti, firma e manifest non corrispondenti vengono rifiutati e si riprova senza attivare la release.
-6. Evitare cache prolungate di stable.json e stable.json.sig. I pacchetti versionati possono essere memorizzati in cache.
-7. Non sostituire un pacchetto già pubblicato mantenendo la stessa versione; emettere una versione successiva.
+## Proposed schedule and UI
 
-## Controllo e programmazione
+Check every 30 minutes and at boot; configurable 03:00–04:00 Europe/Zurich window.
+Only announce a scheduled release after manifest/requirements validation and
+package preparation. Localized plain-text notes; distinguish unavailable check,
+available version, downloading/verifying, ready for night with date/time,
+installing, installed, failed and recovered states.
 
-Proposta iniziale: controllo ogni 30 minuti e all'avvio, installazione nella finestra 03:00–04:00 Europe/Zurich. L'orario è configurabile nell'amministrazione.
+Administrators can check now, postpone or pause automatic updates. The original
+proposal included detailed admin and discreet TV notices. Scheduling stays local:
+a remote manifest cannot force daytime installation. Jobs resumed outside the
+window wait for the next night. Network failure does not stop the dashboard;
+no automatic downgrades or endless retries of a failed release.
 
-Una release viene annunciata come programmata solo dopo validazione del manifest, verifica dei requisiti e preparazione del pacchetto. Le note sono mostrate come testo, nella lingua dell'interfaccia. Gli stati distinguono:
-- controllo non disponibile;
-- nuova versione disponibile;
-- download/verifica in corso;
-- pronta per la notte con data e ora;
-- installazione;
-- installata;
-- errore o ripristino completato.
+## Proposed transaction
 
-L'amministratore può controllare ora, rimandare la prossima installazione o sospendere gli aggiornamenti automatici. Gli avvisi di disponibilità e installazione restano presenti; sul pannello sono dettagliati, sulla TV discreti.
+1. Lock; recheck signature, hash, free space, version and requirements. Reject
+   escaping paths, symlinks, unexpected files and oversized archives.
+2. Extract to an inactive release directory.
+3. Put PULSE in maintenance, block new writes and wait for current operations;
+   coordinate backup/jobs. TV retains its loaded page with a brief notice.
+4. Create/verify a consistent SQLite and referenced-image backup; record old
+   release/schema/backup path. Abort if backup fails.
+5. Run migrations as the application user, separate from privileged deployment.
+6. Atomically switch current; check startup, DB, schema, endpoints and assets.
+   HTTP 200 alone is insufficient.
+7. Only then enable writes, record installed version and reload TV.
+8. On failure, keep maintenance, restore old code and verified database, recheck,
+   then reopen. If recovery also fails, retain explicit maintenance/reporting;
+   never report success.
 
-La programmazione resta locale: il manifest remoto non può decidere di installare immediatamente durante l'apertura. Un job ripreso fuori dalla finestra notturna aspetta la notte successiva. Un errore di rete non interrompe la dashboard. Non si eseguono downgrade automatici e una release fallita non viene riprovata in un ciclo continuo.
+Restore before reopening writes to avoid losing changes after declared success.
+A persistent journal supports power-loss recovery. Proposed retention: two working
+releases and five pre-update backups, protecting the active transaction backup
+outside normal manual-backup rotation.
 
-## Transazione notturna
+## Permission boundaries
 
-1. Acquisire il lock di aggiornamento e verificare nuovamente firma, checksum, spazio libero, versione e requisiti. L'estrazione rifiuta percorsi esterni, symlink, file inattesi e archivi di dimensione eccessiva.
-2. Estrarre in una nuova directory release non ancora attiva.
-3. Mettere solo PULSE in manutenzione: bloccare nuove scritture e attendere le operazioni in corso; coordinare backup e altri job. La TV mantiene la schermata già caricata e mostra un breve avviso.
-4. Creare e verificare un backup di sicurezza con SQLite consistente e tutte le immagini referenziate. Registrare release precedente, schema e percorso del backup. Se il backup fallisce, abortire.
-5. Eseguire le migrazioni con l'utente applicativo, non con privilegi root. Il servizio di deploy è separato dal processo PHP web.
-6. Attivare la nuova release tramite sostituzione atomica di current.
-7. Eseguire controlli locali di avvio, accesso al database, schema, endpoint e risorse. Il semplice HTTP 200 non basta.
-8. Solo dopo l'esito positivo, consentire le scritture, registrare la versione installata e ricaricare la TV.
-9. Se un controllo fallisce, mantenere la manutenzione, ripristinare la release precedente e il backup database verificato; poi ricontrollare e riaprire.
-10. Se anche il ripristino fallisce, mantenere uno stato esplicito di manutenzione e un rapporto scaricabile. Non dichiarare riuscito l'aggiornamento.
+Web code can request validated schedule/pause/postpone settings, but cannot change
+trusted keys, updater code, origin or executable commands. The privileged service
+performs only defined deployment operations; backups/migrations use www-data.
+No arbitrary root scripts in packages. PHP, OS package or updater-service changes
+need a separate procedure, not a remote manifest command. Keep TLS verification
+and restrict source/redirect paths; arbitrary internal-network URLs are forbidden.
 
-Il ripristino dei dati avviene prima di riaprire le scritture, per non perdere modifiche inserite dopo un'attivazione dichiarata riuscita.
-Il journal della transazione deve essere persistente e consentire il recupero dopo interruzioni di corrente nei diversi passaggi.
-Conservazione proposta: ultime due release funzionanti e ultimi cinque backup pre-aggiornamento, con protezione del backup della transazione in corso. Questi backup non usano la rotazione dei normali backup manuali.
+## First migration
 
-## Separazione dei permessi
+0.1.1 lacks automatic installation, so one USB-based upgrade procedure is required:
+preflight/backup, service/public-key install, upgrade to 0.2.0 preserving data,
+health/status verification and a local diagnostic report. This differs from the
+first-installation script. Proposed 0.2.1 would test the night cycle on real Mint.
+Only outbound HTTPS is needed; use a required corporate proxy without disabling
+certificate verification.
 
-- Il processo web può richiedere opzioni come orario, pausa e rinvio, attraverso dati validati.
-- Non può modificare chiavi pubbliche, codice del servizio, origine attendibile o comandi da eseguire.
-- Il servizio privilegato esegue solo le operazioni di distribuzione previste; backup e migrazioni usano www-data.
-- I pacchetti non includono script di sistema arbitrari da eseguire come root.
-- Cambi a PHP, pacchetti del sistema o al servizio updater richiedono una procedura specifica, non un comando remoto nel manifest.
-- Verifica TLS attiva. Origine dei file e redirect limitati al dominio/percorso previsto. Nessuna richiesta ai sistemi interni indicati da URL remoti arbitrari.
+## Proposed product changes
 
-## Primo passaggio dalla versione esistente
+1. Separate online EN/DE/FR help pages, proposed /pulse/guida/, covering setup,
+   employees, content, TV, settings, backups and updates. Help button in-app;
+   dedicated WordPress pages rather than blog posts; demo data only. Publishing
+   requires authorized site access; nothing was published at proposal time.
+2. Sunday means Transfer Tracker: initially enabled for compatibility, six
+   columns/form/totals when disabled; preserve Sunday values and snapshot preference.
+3. Signed updates as above.
+4. Visible primary actions, short help, TV preview, save confirmation and clear update states.
+5. Full employee photos with preserved proportions, consistent backgrounds and
+   rectangular frames in awards/podium/admin previews.
+6. One Store Team page, grouped by manager/deputy/supervisor/team; responsive grid
+   and readable type, tested against actual staff count/long names.
+7. Digitec blue from official material and white text; retain status/celebration colors.
+8. Dedicated wrapping gallery-caption area with adaptive height; image uses
+   remaining space, without footer/container clipping.
 
-La 0.1.1 non possiede un servizio di installazione automatica. Serve una sola procedura iniziale tramite USB con un installatore di aggiornamento dedicato, diverso da quello di prima installazione:
-- preflight e backup;
-- installazione del servizio e della chiave pubblica;
-- aggiornamento alla 0.2.0 senza sostituire i dati;
-- verifica e registrazione del risultato;
-- rapporto locale, come nella diagnosi già usata.
+## Required release checks in the proposal
 
-La 0.2.1 può essere la prima release di collaudo distribuita dal blog, per provare l'intero ciclo notturno sul PC reale. Per la rete aziendale basta accesso HTTPS in uscita al dominio; se richiesto, va usato il proxy aziendale configurato, mantenendo la verifica dei certificati.
+Migrate a 0.1.1 copy with photos; Sunday preservation/totals/archives; portrait,
+landscape and square photos; long names/captions; actual-size one-page team;
+1080p/4K in EN/DE/FR; bad signature/hash, truncated/malicious ZIP, full disk/offline;
+migration/HTTP failure and reboot at every transaction stage; no activation after
+backup failure; code/database rollback; daytime/duplicate jobs stay outside the
+window; real Mint installation and first blog release.
 
-## Miglioramenti funzionali e grafici
-
-1. Guida online: sezione dedicata, proposta /pulse/guida/, con pagine separate per primo accesso, Mitarbeiter, contenuti, TV, impostazioni, backup e aggiornamenti. EN/DE/FR e pulsante Aiuto nell'app. Pagine WordPress dedicate, separate dagli articoli del blog. Contenuti con dati dimostrativi, senza informazioni reali dello store. Pubblicazione da fare con accesso autorizzato al sito; niente è stato pubblicato.
-2. Domenica: interpretata come giorno del Transfer Tracker. Impostazione Mostra domenica, inizialmente attiva per compatibilità. Disattivata: sei colonne, modulo e totale lun–sab. I valori già inseriti della domenica restano salvati e ricompaiono quando riattivata. Gli snapshot conservano la configurazione di acquisizione.
-3. Aggiornamenti: secondo il progetto sopra.
-4. Uso più semplice: azioni principali visibili, spiegazioni brevi vicino ai campi, anteprima della pagina TV, conferma del salvataggio e pagina aggiornamenti con stati comprensibili.
-5. Foto Mitarbeiter: immagine intera con proporzioni conservate, sfondo coerente e cornici rettangolari; nessun ritaglio automatico di testa o bordi. Adeguare sia premio/podio sia anteprime amministrative.
-6. Store Team: una pagina, raggruppata per Store Manager, Deputy, Supervisor e Store Team, con griglia adattiva e dimensioni del testo adeguate al numero di persone. Verificare il layout con il numero reale di dipendenti e nomi lunghi.
-7. Tema TV: fondo blu Digitec e testi bianchi; ricavare il colore dal materiale ufficiale, senza inventare un codice colore. Mantenere i colori funzionali dei semafori e gli accenti celebrativi.
-8. Bildergalerie: didascalia in uno spazio dedicato, a capo, con altezza che si adatta; l'immagine usa lo spazio restante. Nessun testo nascosto sotto il footer o ritagliato dal contenitore.
-
-## Verifiche necessarie prima della distribuzione
-
-- Migrazione da copia di un'installazione 0.1.1 con dati e foto.
-- Attivazione/disattivazione domenica senza cancellazione dati; totali e archivio coerenti.
-- Foto verticali, orizzontali e quadrate; nomi e didascalie lunghe.
-- Una sola pagina team con il numero reale di Mitarbeiter.
-- TV 1920x1080 e schermo 4K, EN/DE/FR.
-- Firma errata, hash errato, ZIP incompleto, percorso ZIP malevolo, disco pieno, rete assente.
-- Migrazione fallita, verifica HTTP fallita, riavvio in ogni fase della transazione.
-- Backup fallito: nessuna attivazione. Rollback: ripristino sia codice sia database.
-- Job diurni o duplicati: nessun aggiornamento fuori finestra.
-- Installazione reale sul Mint del negozio e prima release di prova dal blog.
-
-Riferimenti:
+References:
 - https://www.php.net/sodium-crypto-sign-verify-detached
 - https://libsodium.gitbook.io/doc/public-key_cryptography/public-key_signatures
 - https://manpages.debian.org/testing/systemd/systemd.timer.5.en.html
