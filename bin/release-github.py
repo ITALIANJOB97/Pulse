@@ -38,6 +38,15 @@ def credentials():
     return env # gh may also have its own OS-stored login.
 
 
+def uploaded_release(gh, env, tag):
+    # A new draft may not have a Git tag yet: the /releases/tags endpoint
+    # can return 404 even after gh has successfully uploaded every asset.
+    releases=json.loads(run(gh+['api','repos/'+REPO+'/releases?per_page=100'],env=env,capture=True))
+    matches=[release for release in releases if release.get('tag_name')==tag]
+    if len(matches)!=1:raise RuntimeError('Uploaded release not uniquely found; inspect the draft before retrying.')
+    return matches[0]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--php',default=shutil.which('php'))
@@ -63,6 +72,7 @@ def main():
     tag='v'+version
     existing=subprocess.run(gh+['release','view',tag,'--repo',REPO,'--json','isDraft'],capture_output=True,text=True,env=env)
     if existing.returncode==0:raise RuntimeError('Release '+tag+' already exists. Do not overwrite it; review any draft or increment VERSION.')
+    run([sys.executable,ROOT/'tests/release-draft.py'])
     # Application tests are isolated in system temporary folders.
     for test in ('core.php','onboarding.php','features-020.php','podium-decimals.php','targets-decimals.php','hall-awards.php','countdowns.php','custom-countdowns.php','seasonal-motto.php','update-protocol.php','blog-relay.php','signatures.php'):
         run([args.php,'-d','extension=sodium',ROOT/'tests'/test])
@@ -101,8 +111,8 @@ def main():
     run(GIT+['push','origin','HEAD:main'],env=env)
     files=[directory/('pulse-'+version+'.zip'),directory/('pulse-raspberry-'+version+'.zip'),*[directory/name for name in ASSETS],*attachments]
     run(gh+['release','create',tag,*files,'--repo',REPO,'--target',commit,'--draft','--title','PULSE '+version,'--notes-file',directory/'release-notes.md'],env=env)
-    draft=json.loads(run(gh+['api','repos/'+REPO+'/releases/tags/'+tag],env=env,capture=True))
-    if draft.get('draft') is not True or {a['name'] for a in draft['assets']}!={p.name for p in files}:raise RuntimeError('Incomplete release left as draft; it will not be installed.')
+    draft=uploaded_release(gh,env,tag)
+    if draft.get('draft') is not True or draft.get('target_commitish')!=commit or {a['name'] for a in draft['assets']}!={p.name for p in files}:raise RuntimeError('Incomplete release left as draft; it will not be installed.')
     # Verify server-side upload sizes and digests before exposing either platform feed.
     uploaded={a['name']:a for a in draft['assets']}
     for file in files:

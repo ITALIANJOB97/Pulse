@@ -42,6 +42,28 @@ visibile agli updater solo dopo la verifica degli allegati. Non sovrascrive
 release esistenti. La verifica dei download pubblici viene conservata con
 gli artefatti locali in `dist/GitHub/v0.4.1/verification-public.json`.
 
+## Esito della pubblicazione
+
+Pubblicata il 2 dicembre come [release stabile v0.4.1](https://github.com/ITALIANJOB97/Pulse/releases/tag/v0.4.1),
+dal commit `02c1ff820a2a041abf409b2d2a407a84d49cdf5e`. Il canale latest punta
+alla 0.4.1. Verificati tutti i 14 download anonimi, le quattro firme con la
+chiave già distribuita e il CRC di entrambi gli ZIP applicativi.
+
+| Pacchetto | Byte | SHA256 |
+|---|---:|---|
+| pulse-0.4.1.zip | 19075139 | `216ad84342944d922a6fc43c7cb22d528fa048d15d391314824367793541db6f` |
+| pulse-raspberry-0.4.1.zip | 19071975 | `c13118da4347c263f6dcf1b9c99af1bb7bc6a73319450025641da6b73bc62e8c` |
+
+Il primo comando di pubblicazione si è fermato dopo il caricamento in bozza:
+GitHub non esponeva ancora il tag tramite l’endpoint `/releases/tags`.
+La pubblicazione è stata completata usando l’ID della stessa bozza, dopo nuova
+verifica del commit, dei 14 digest lato GitHub e delle quattro firme. Nessun
+allegato è stato sostituito. Il publisher per i rilasci successivi cerca la bozza
+nell’elenco delle release; due test di regressione verificano il caso senza tag
+e il blocco in caso di risultato assente/ambiguo. Questa correzione dello
+strumento di sviluppo e il presente esito sono successivi al tag 0.4.1;
+gli archivi pubblicati restano immutati.
+
 ## Limiti
 
 L’aggiornamento è destinato alle applicazioni già installate. Il collaudo fisico
